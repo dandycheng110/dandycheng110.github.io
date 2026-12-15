@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="感測與智慧系統、機器人學、自走式機器人、自主駕駛車技術、非線性控制系統五門課的 5,177 條算式，依主題排好，可以搜尋、複製 LaTeX，主要公式附名稱、白話說明和出處。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:title" content="機器人課程公式總表">
+<meta property="og:description" content="感測與智慧系統、機器人學、自走式機器人、自主駕駛車技術、非線性控制系統五門課的 5,177 條算式，依主題排好，可以搜尋、複製 LaTeX，主要公式附名稱、白話說明和出處。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23234a6b'/%3E%3Cpath d='M22 9H10l7 7-7 7h12' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>機器人課程公式總表</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+/* 版面：一般說明文件。單欄、標題底線、細框線。太寬的算式在自己的框裡左右滑，整頁不會跟著動。 */
+:root{
+  --bg:#ffffff; --fg:#1f2428; --muted:#5d6871; --line:#d8dde1; --soft:#f4f6f7; --link:#0b5aa8;
+  --box-bg:#fff7e3; --box-line:#e2b54d;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181b; --fg:#e3e6e9; --muted:#9ba6ae; --line:#323a40; --soft:#1d2226; --link:#7db5f2;
+    --box-bg:#2a2414; --box-line:#9a7a30;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16.5px;line-height:1.8;overflow-wrap:break-word}
+a{color:var(--link)}
+.page{max-width:50rem;margin:0 auto;padding-block:18px 56px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.crumb{font-size:.9rem}
+.crumb a{text-decoration:none}
+h1{font-size:1.85rem;line-height:1.3;margin:.6em 0 .15em}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 1.2em}
+h2{font-size:1.45rem;line-height:1.4;margin:2.6em 0 .7em;padding-bottom:.3em;border-bottom:2px solid var(--line);scroll-margin-top:12px}
+h2 small{font-size:.95rem;font-weight:400;color:var(--muted);margin-left:.5em}
+h3{font-size:1.15rem;line-height:1.45;margin:2.2em 0 .4em;color:var(--muted);scroll-margin-top:12px}
+h4{font-size:1.14rem;line-height:1.45;margin:0;scroll-margin-top:12px}
+h4 small{font-size:.86rem;font-weight:400;color:var(--muted);margin-left:.5em}
+p{margin:.7em 0}
+ul{padding-left:1.4em;margin:.6em 0}
+li{margin:.25em 0}
+.box{background:var(--box-bg);border:1px solid var(--box-line);border-radius:6px;padding:.4em 1.1em;margin:1.1em 0}
+.toc{border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:.5em 1.1em;margin:1.4em 0}
+.toc:empty{display:none}
+.toc p{margin:.4em 0;line-height:1.75}
+.toc b a{text-decoration:none}
+.toc span a{margin-right:.9em;white-space:nowrap;font-size:.93rem}
+.find{border:1px solid var(--line);border-radius:6px;padding:.8em 1.1em;margin:1.4em 0}
+.find .row{display:flex;flex-wrap:wrap;gap:.6em .9em;align-items:center}
+.find label{font-weight:600}
+.find .ck{font-weight:400;display:inline-flex;align-items:center;gap:.45em;min-height:44px}
+.find input[type=search]{flex:1 1 14rem;min-width:0}
+.find input[type=search],.find select{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:5px;padding:.5em .6em;min-height:44px;max-width:100%}
+.find input[type=checkbox]{width:1.15em;height:1.15em;margin:0}
+.find p{margin:.5em 0 0;font-size:.92rem;color:var(--muted)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.intro{font-size:.96rem}
+.intro dt{font-weight:600;float:left;clear:left;margin-right:.8em}
+.intro dd{margin:.25em 0 .25em 4.6em}
+.topic{border-top:1px solid var(--line);padding:1.15em 0 1.3em}
+.topic > p{margin:.35em 0 .7em}
+.eq{margin:1em 0}
+.eq b{font-weight:600}
+.eq p{margin:.1em 0 0;font-size:.95rem;color:var(--muted)}
+.eq .m{overflow-x:auto;overflow-y:hidden;padding:.25em 0}
+.eq .katex-display{margin:.35em 0;text-align:left}
+.eq .katex-display > .katex{text-align:left}
+.src{color:var(--muted);font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.96rem;line-height:1.7;margin:.9em 0}
+th,td{border:1px solid var(--line);padding:.45em .7em;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+table.k td:first-child{font-weight:600;width:26%}
+table.s td:first-child{width:24%}
+table.s td:nth-child(2){color:var(--muted);font-size:.92rem}
+table.k td:last-child{width:26%;color:var(--muted);font-size:.92rem}
+td .w{overflow-x:auto;overflow-y:hidden;padding-block:.3em;margin-block:-.15em}
+details{margin:.6em 0}
+summary{cursor:pointer;color:var(--link);padding:.35em 0;min-height:32px}
+details > div{border-left:3px solid var(--line);padding-left:1em;margin:.3em 0 1em}
+details h5{font-size:.97rem;font-weight:600;margin:.2em 0 .3em}
+details > div > div + div{margin-top:1.5em}
+.rel{list-style:none;padding:0;margin:.2em 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:0 1.4em}
+.rel li{margin:0;padding:.42em 0;border-bottom:1px dotted var(--line);overflow-x:auto;overflow-y:hidden}
+.sym{margin:.45em 0;font-size:.96rem}
+.sym .f{margin-right:1.15em;white-space:nowrap}
+.f{cursor:pointer}
+.f:empty{display:inline-block;min-width:2em;height:1.5em}
+#list{-webkit-tap-highlight-color:transparent}
+#list a,#list summary{-webkit-tap-highlight-color:rgba(60,130,200,.25)}
+@media (hover:hover){.f{cursor:copy}}
+.katex{font-size:1.08em}
+.none{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:6px;padding:.45em 1em;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .15s}
+#toast.on{opacity:1}
+footer{border-top:1px solid var(--line);margin-top:3em;padding-top:1em;font-size:.92rem;display:flex;gap:1.4em;flex-wrap:wrap}
+footer a{text-decoration:none}
+[hidden]{display:none!important}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:1.55rem}
+  .intro dt{float:none;margin-top:.5em}
+  .intro dd{margin:0}
+  table.k thead,table.s thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.k,table.k tbody,table.k tr,table.k td,table.s,table.s tbody,table.s tr,table.s td{display:block;width:auto}
+  table.k tr,table.s tr{border:1px solid var(--line);border-bottom:0;padding:.5em .8em}
+  table.k tr:last-child,table.s tr:last-child{border-bottom:1px solid var(--line)}
+  table.s td,table.s td:first-child{border:0;padding:.08em 0;width:auto}
+  table.s td:nth-child(1),table.s td:nth-child(2){display:inline-block;max-width:100%;margin-right:.9em;vertical-align:baseline}
+  table.s td:nth-child(2) .w::before{content:"念 "}
+  table.s td:nth-child(1) .w{padding-right:.3em}
+  table.k td,table.k td:first-child,table.k td:last-child{border:0;padding:.08em 0;width:auto}
+}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+@media print{
+  :root{--bg:#fff;--fg:#000;--muted:#444;--line:#aaa;--soft:#f4f4f4;--link:#000;--box-bg:#fff;--box-line:#888;color-scheme:light}
+  .find,.toc,.crumb,footer,#toast{display:none}
+  .eq .m,td .w,.rel li{overflow:visible}
+  h2,h3,h4,h5,summary,.eq>b{break-after:avoid}
+  .eq,tr,.rel li,.intro{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+  <nav class="crumb"><a href="../">← 回筆記列表</a></nav>
+  <main>
+    <h1>機器人課程公式總表</h1>
+    <p class="meta">2026-12-16 更新。五門課、227 個主題、5,177 條不重複的算式。</p>
+    <p>這一頁把五門課自學筆記裡的算式集中起來，依課程和主題排好：感測與智慧系統、機器人學、自走式機器人、自主駕駛車技術、非線性控制系統。每個主題先列主要公式，附名稱、白話說明和出處；符號怎麼念，以及推導和例題裡的其他算式，收在主題最下面，點開才會出現。</p>
+    <div class="box">
+      <ul>
+        <li>這是整理給自學用的，沒有經過授課老師審閱。要寫進作業或論文，請回到出處那本書或論文核對。</li>
+        <li>同一個字母在不同課程可能代表不同東西。每門課開頭有符號慣例和範例設定，數字例子都照那幾組設定算。</li>
+      </ul>
+    </div>
+    <form class="find" id="find" role="search" hidden>
+      <div class="row">
+        <label for="q">找公式</label>
+        <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：增益、\Sigma">
+        <label for="c">課程</label>
+        <select id="c"><option value="">全部課程</option></select>
+      </div>
+      <label class="ck"><input id="all" type="checkbox">展開每個主題的符號、推導和例題算式</label>
+      <p id="n" role="status">載入中</p>
+      <p>點任何一條算式，會複製它的 LaTeX 原始碼。<a href="formulas.csv" download>下載全部算式（CSV，Excel 可以開）</a></p>
+    </form>
+    <noscript><p>這一頁需要 JavaScript 才能排出算式。關掉的話，可以改用<a href="formulas.csv">CSV 檔</a>看 LaTeX 原始碼。</p></noscript>
+    <p id="bad" hidden>算式檔沒有載入完成。請重新整理一次，或改用 <a href="formulas.csv">CSV 檔</a>看 LaTeX 原始碼。</p>
+    <nav class="toc" id="toc" aria-label="目錄"></nav>
+    <div id="list"></div>
+    <p class="none" id="none" hidden>沒有符合的主題。換個說法，或把課程改回「全部課程」試試。</p>
+    <h2 id="about">這份表怎麼算的</h2>
+    <p>一共 5,177 條不重複的算式：獨立成行的公式 348 條，內文裡的關係式（有等號、不等號或箭頭）2,963 條，單獨出現的符號、片段和數字 1,866 條。同一條在不同地方重複出現只算一次；寫法不同，或同一條既獨立成行又寫在句子裡，就分開算（不管排法的話是 5,141 條）。各週講次的例題只列前面主題沒出現過的算式。</p>
+    <p>排版用的是 <a href="https://katex.org/">KaTeX</a>（MIT 授權），檔案放在這個網站上，不會連到別的網站。</p>
+  </main>
+  <footer>
+    <a href="../">← 回筆記列表</a>
+    <a href="#top">回到最上面</a>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="katex/katex.min.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const by = id => document.getElementById(id);
+  if (!window.katex || !window.FORMULAS) { by('bad').hidden = false; return; }
+  by('find').hidden = false;
+  const D = window.FORMULAS, F = D.f, cache = new Map();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+  // 一條算式：先放空殼，排到它的時候才交給 KaTeX
+  // 矩陣、分段函數裡有分數時把列距拉開，不然上下兩列會黏在一起；只影響畫面，複製出去的還是原本的 LaTeX
+  const roomy = t => {
+    const tall = [...t.matchAll(/\\begin\{([bpvBV]?matrix|cases|array)\}([^]*?)\\end\{\1\}/g)].map(m => m[2]).filter(x => x.includes('\\\\') && /\\[dt]?frac/.test(x));
+    return tall.length ? `\\def\\arraystretch{${tall.some(x => x.includes('\\dfrac')) ? 2.6 : 1.5}}` + t : t;
+  };
+  const spot = i => { const s = el('span', 'f'); s.dataset.i = i; return s; };
+  const draw = root => root.querySelectorAll('.f:not([data-ok])').forEach(s => {
+    const i = +s.dataset.i;
+    if (!cache.has(i)) cache.set(i, katex.renderToString(roomy(F[i][0]), { displayMode: !!F[i][1], throwOnError: false, strict: false }));
+    s.innerHTML = cache.get(i);
+    s.dataset.ok = 1;
+  });
+  // 展開的內容快捲到眼前時才排，一次打開幾百個也不會卡住
+  const near = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { near.unobserve(x.target); draw(x.target); } }), { rootMargin: '900px 0px' });
+  // 一段文字：$編號$ 是算式，**字** 是粗體，其餘一律當純文字放進去
+  const put = (e, str) => {
+    for (const x of str.split(/(\$\d+\$|\*\*[^*]+\*\*)/)) {
+      if (/^\$\d+\$$/.test(x)) e.append(spot(+x.slice(1, -1)));
+      else if (/^\*\*.+\*\*$/.test(x)) { const b = el('b'); put(b, x.slice(2, -2)); e.append(b); }
+      else if (x) e.append(x);
+    }
+    return e;
+  };
+  const plain = s => s.replace(/\$(\d+)\$/g, (_, i) => ' ' + F[i][0] + ' ');
+  const norm = s => s.toLowerCase().replace(/[\s{}]/g, '');
+  // 同一個東西的其他叫法，只影響搜尋
+  const ALSO = [[/雅可比|賈可比|亞可比/g, 'jacobian'], [/李(雅|亞)(普|布)諾夫/g, 'lyapunov'], [/卡曼/g, '卡爾曼'], [/協方差|共變數矩陣/g, '共變異數'], [/魯棒/g, '強健'], [/拉格朗日|拉格蘭日/g, 'lagrange'], [/(歐|尤)拉/g, 'euler'], [/貝爾曼/g, 'bellman'], [/貝葉斯/g, '貝氏'], [/波波夫/g, 'popov'], [/粒子濾波器/g, '粒子'], [/逆(向)?運動學/g, '反向運動學'], [/(前|順)向運動學|順運動學/g, '正向運動學'], [/滑膜|滑模/g, '滑動模式']];
+  const word = w => { const x = norm(w), y = ALSO.reduce((a, [r, t]) => a.replace(r, t), x); return y; };
+
+  const topics = [], list = by('list'), toc = by('toc'), pick = by('c');
+
+  const table = (cls, head, rows) => {
+    const t = el('table', cls), h = t.createTHead().insertRow(), b = t.createTBody();
+    head.forEach(x => h.append(el('th', '', x)));
+    const out = rows.map(r => { const tr = b.insertRow(); r.forEach(x => { const w = el('div', 'w'); put(w, x); tr.insertCell().append(w); }); return tr; });
+    return [t, out];
+  };
+  const fold = (title, fill) => {
+    const d = el('details'), s = el('summary', '', title), b = el('div');
+    d.append(s, b);
+    d.build = () => { if (!b.hasChildNodes()) fill(b); if (b.querySelector('.f:empty')) near.observe(b); };
+    d.addEventListener('toggle', () => { if (d.open) d.build(); });
+    s.addEventListener('click', () => { d.mine = !d.open; });  // 自己點開或收起來的，換課程、清掉搜尋之後照舊
+    return d;
+  };
+
+  function topic(c, z, t) {
+    const sec = el('section', 'topic'), h = el('h4'), T = { el: sec, c: c.id, items: [], folds: [] };
+    h.id = t.id; h.append(t.t);
+    if (t.a) h.append(el('small', '', t.a));
+    sec.append(h);
+    if (t.s) sec.append(put(el('p'), t.s));
+    if (t.r.length) {
+      const p = el('p', 'src', '相關主題：');
+      t.r.forEach(([name, id], k) => { if (k) p.append('、'); const a = el('a', '', name); a.href = '#' + id; p.append(a); });
+      sec.append(p);
+    }
+    t.m.forEach(([i, name, say, src]) => {
+      const d = el('div', 'eq'), m = el('div', 'm'), p = el('p');
+      m.append(spot(i)); m.tabIndex = 0; m.setAttribute('role', 'group'); m.setAttribute('aria-label', `${name}，按 Enter 複製 LaTeX`); d.append(el('b', '', name), m);
+      put(p, say); if (src) { const s = el('span', 'src', ' 出處：'); put(s, src); p.append(s); }
+      d.append(p); sec.append(d);
+      T.items.push({ el: d, n: 1, h: norm([name, plain(say), F[i][0], plain(src || '')].join(' ')) });
+    });
+    if (t.k.length) {
+      const [tb, rows] = table('k', ['名稱', '內容', '出處'], t.k);
+      rows.forEach((r, k) => T.items.push({ el: r, n: (t.k[k][1].match(/\$\d+\$/g) || []).length, h: norm(t.k[k].map(plain).join(' ')), box: tb }));
+      sec.append(tb);
+    }
+    if (t.y.length) {
+      const d = fold('符號怎麼念、代表什麼', b => { const [tb, rows] = table('s', ['符號', '念法', '意思'], t.y); b.append(tb); T.yrows = rows; });
+      T.folds.push({ d, kind: 'y', hs: t.y.map(r => norm(r.map(plain).join(' '))) });
+      sec.append(d);
+    }
+    const cnt = t.o.reduce((a, s) => a + s[1].length + s[2].length, 0);
+    if (cnt) {
+      const d = fold(`${t.m.length + t.k.length ? '推導和例題裡的其他算式' : '這裡用到的算式'}（${cnt} 條）`, b => {
+        T.orows = [];
+        t.o.forEach(([name, rel, sym]) => {
+          const g = el('div'); g.append(put(el('h5'), name));
+          if (rel.length) { const u = el('ul', 'rel'); rel.forEach(i => { const li = el('li'); li.append(spot(i)); u.append(li); T.orows.push([i, li]); }); g.append(u); }
+          if (sym.length) { const p = el('p', 'sym'); sym.forEach(i => { const s = spot(i); p.append(s, ' '); T.orows.push([i, s]); }); g.append(p); }
+          b.append(g);
+        });
+      });
+      T.folds.push({ d, kind: 'o', hs: t.o.flatMap(s => [...s[1], ...s[2]].map(i => norm(plain(s[0]) + ' ' + F[i][0]))) });
+      sec.append(d);
+    }
+    T.head = norm([t.t, t.a || '', t.al || '', plain(t.s || ''), z.n].join(' '));
+    topics.push(T);
+    return sec;
+  }
+
+  D.c.forEach(c => {
+    const s = el('section'), h = el('h2', '', c.n); h.id = c.id; h.append(el('small', '', c.e)); s.append(h);
+    const it = el('div', 'intro'), u = el('ul');
+    it.append(el('p', '', '符號慣例'));
+    c.r.forEach(x => u.append(put(el('li'), x))); it.append(u);
+    if (c.x.length) { it.append(el('p', '', '範例設定')); const dl = el('dl'); c.x.forEach(([a, b]) => dl.append(el('dt', '', a), put(el('dd'), b))); it.append(dl); }
+    s.append(it);
+    const line = el('p'), b = el('b'), a = el('a', '', c.n), zs = el('span'); a.href = '#' + c.id; b.append(a); line.append(b, document.createElement('br'), zs); toc.append(line);
+    const zones = c.z.map((z, k) => {
+      const g = el('section'), zh = el('h3', '', z.n); zh.id = `${c.id}-z${k}`; g.append(zh); if (z.d) g.append(el('p', 'src', z.d));
+      const za = el('a', '', z.n); za.href = '#' + zh.id; zs.append(za, ' ');
+      z.t.forEach(t => g.append(topic(c, z, t)));
+      s.append(g); return g;
+    });
+    list.append(s);
+    Object.assign(c, { el: s, intro: it, zones });
+    const o = el('option', '', c.n); o.value = c.id; pick.append(o);
+  });
+
+  // 切成小段做，手機也不會卡住
+  const step = (arr, fn, done) => { let k = 0; const run = () => { const t = performance.now(); while (k < arr.length && performance.now() - t < 14) fn(arr[k++]); if (k < arr.length) requestAnimationFrame(run); else if (done) done(); }; run(); };
+
+  const q = by('q'), all = by('all'), say = by('n');
+  let ticket = 0;
+  function apply() {
+    const me = ++ticket, words = q.value.trim().split(/\s+/).map(word).filter(Boolean), course = pick.value, on = words.length > 0;
+    let shown = 0, hits = 0; const later = [];
+    topics.forEach(T => {
+      let ok = !course || T.c === course;
+      const whole = !on || words.every(w => T.head.includes(w)), hit = h => words.every(w => T.head.includes(w) || h.includes(w)) && words.some(w => h.includes(w));
+      let any = whole;
+      T.items.forEach(x => { const m = whole || hit(x.h); x.el.hidden = !m; if (m) { any = true; } });
+      T.items.filter(x => x.box).forEach(x => { x.box.hidden = !T.items.some(y => y.box === x.box && !y.el.hidden); });
+      T.folds.forEach(f => {
+        const m = whole ? null : f.hs.map(hit), found = m ? m.some(Boolean) : false;
+        f.d.hidden = !whole && !found;
+        if (ok && found) { any = true; f.d.build(); }
+        const rows = f.kind === 'y' ? T.yrows : T.orows && T.orows.map(r => r[1]);
+        if (rows) { rows.forEach((r, k) => { r.hidden = m ? !m[k] : false; }); if (f.kind === 'o') f.d.querySelectorAll('div > div').forEach(g => { g.hidden = ![...g.querySelectorAll('li,.sym > .f')].some(r => !r.hidden); }); }
+        const open = ok && (whole ? f.d.mine ?? all.checked : found);
+        if (open && !on) later.push(f.d); else f.d.open = open;
+        if (ok && found && f.kind === 'o') hits += m.filter(Boolean).length;
+      });
+      ok = ok && any;
+      T.el.hidden = !ok;
+      if (ok) { shown++; hits += T.items.reduce((a, x) => a + (x.el.hidden ? 0 : x.n), 0); }
+    });
+    D.c.forEach(c => {
+      c.zones.forEach(g => { g.hidden = ![...g.querySelectorAll('.topic')].some(t => !t.hidden); });
+      c.el.hidden = c.zones.every(g => g.hidden);
+      c.intro.hidden = on;
+    });
+    toc.hidden = on || !!course;
+    by('none').hidden = shown > 0;
+    say.textContent = on ? `找到 ${shown} 個主題、${hits.toLocaleString()} 條算式。` : course ? `這門課有 ${shown} 個主題。` : `一共 ${shown} 個主題、${D.total.toLocaleString()} 條不重複的算式。`;
+    step(later, d => { if (me === ticket) d.open = true; });
+  }
+  let wait;
+  const soon = () => { clearTimeout(wait); wait = setTimeout(apply, 160); };
+  q.addEventListener('input', e => { if (!e.isComposing) soon(); });  // 注音還沒選字之前不搜
+  q.addEventListener('compositionend', soon);
+  pick.addEventListener('change', apply);
+  all.addEventListener('change', () => { topics.forEach(T => T.folds.forEach(f => { f.d.mine = undefined; })); apply(); });
+  by('find').addEventListener('submit', e => { e.preventDefault(); q.blur(); apply(); });
+
+  // 點算式複製 LaTeX
+  const toast = by('toast'); let off;
+  const tell = s => { toast.textContent = s; toast.classList.add('on'); clearTimeout(off); off = setTimeout(() => toast.classList.remove('on'), 1600); };
+  const copy = async i => {
+    const tex = F[i][0];
+    try { await navigator.clipboard.writeText(tex); tell('已複製 LaTeX'); }
+    catch { const t = el('textarea'); t.value = tex; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); t.setSelectionRange(0, tex.length); const ok = document.execCommand('copy'); t.remove(); tell(ok ? '已複製 LaTeX' : '這個瀏覽器不讓網頁複製，請改用 CSV 檔'); }
+  };
+  // 監聽放在列表上：掛在整份文件的話，iPhone 點一般文字可能不會觸發
+  list.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (a) { if (a.hash && a.hash === location.hash) { e.preventDefault(); go(); } return; }  // 再點一次同一個連結，網址沒變，要自己跳
+    const s = e.target.closest('.f'); if (s && getSelection().isCollapsed) copy(+s.dataset.i);
+  });
+  list.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.eq .m')) copy(+e.target.querySelector('.f').dataset.i); });
+
+  // 從搜尋結果或外部連結跳到某個主題
+  // 跳過去之後，上面的內容可能還在展開或排算式，會把標題往下推；讀者還沒動手之前，把標題留在畫面最上面
+  let hold = null, rest;
+  const loose = () => { hold = null; };
+  new ResizeObserver(() => { if (hold) { hold.scrollIntoView(); clearTimeout(rest); rest = setTimeout(loose, 1500); } }).observe(list);
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, loose, { passive: true }));
+  const go = () => {
+    const t = location.hash && by(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    if (t.closest('[hidden]')) { q.value = ''; pick.value = ''; apply(); }
+    t.scrollIntoView(); hold = t; clearTimeout(rest); rest = setTimeout(loose, 1500);
+  };
+  addEventListener('hashchange', go);
+  addEventListener('beforeprint', () => topics.forEach(T => T.folds.forEach(f => { if (f.d.open) draw(f.d); })));
+  apply();
+  step([...D.c.map(c => c.intro), ...topics.map(T => T.el)], draw, () => { document.documentElement.dataset.ready = 1; go(); });
+})();
+</script>
+</body>
+</html>
