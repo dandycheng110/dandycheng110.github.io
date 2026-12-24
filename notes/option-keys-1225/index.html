@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Option 鍵打字攀岩</title>
+<meta name="description" content="練習 Mac 鍵盤 ⌥（Option）和 ⌥⇧ 特殊符號的打字遊戲。螢幕鍵盤用箭頭指出要按哪顆鍵，27 關從 ≤ ≥ π √ 練到 é ü ñ，附可以搜尋的完整對照表。">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Option 鍵打字攀岩">
+<meta property="og:description" content="練習 Mac 鍵盤 ⌥（Option）和 ⌥⇧ 特殊符號的打字遊戲。螢幕鍵盤用箭頭指出要按哪顆鍵，27 關從 ≤ ≥ π √ 練到 é ü ñ，附可以搜尋的完整對照表。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23984f3f'/%3E%3Cpath d='M6 10h6l8 13h6M19 10h7' fill='none' stroke='%23fff3e6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="練習 Mac 鍵盤 Option（⌥）和 Option＋Shift（⌥⇧）特殊符號的打字遊戲。玩家跟著螢幕鍵盤上的箭頭牌子，先按住再按下指定的鍵，讓一隻蹄兔沿著岩階一關一關爬到山頂；另有弱點重練和可以搜尋的完整符號對照表。畫面是岩石山和一塊 MacBook 鍵盤。也可以叫打字教學、鍵盤練習、typing tutor、keyboard symbol trainer。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<style>
+@font-face{font-family:Quote69;src:local("Georgia Bold"),local("Georgia-Bold"),local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT");unicode-range:U+2018-201E}
+:root{
+  color-scheme:light dark;
+  --sky1:light-dark(#5cc3ba,#04262a);--sky2:light-dark(#ffe1c6,#17605f);
+  --sun:light-dark(#fff4c9,#f3eedd);--star:light-dark(transparent,#d8f3ec);
+  --far:light-dark(#a7d8bc,#0f494b);--mid:light-dark(#62a88d,#0a3538);--tree:light-dark(#2f6f5e,#062628);
+  --grass:light-dark(#e0ad45,#31523b);
+  --lit:light-dark(#f4c0a2,#a5685b);--rock:light-dark(#db9172,#804b41);--shade:light-dark(#984f3f,#54302b);--deep:light-dark(#54261f,#2a1514);
+  --ink:light-dark(#29110e,#fdf0e6);--cream:#fff3e6;
+  --onsky:light-dark(#052e2d,#e8fbf7);
+  --hold:#2fd3bb;--tap:#ffcb3d;--tapd:#b98308;--bad:#ff4d62;
+  --deck:light-dark(#dadedf,#2b323a);--deck2:light-dark(#c2c8cb,#1f252b);--ondeck:light-dark(#1b1f22,#eef2f4);
+  --paper:light-dark(#ffffff,#103739);
+  --sym:Quote69,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Lucida Grande","Segoe UI Symbol","Chiron GoRound TC","PingFang TC",sans-serif;
+  --ui:"Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deck);color:var(--ondeck);font:400 16px/1.6 var(--ui);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--tap);outline-offset:3px}
+kbd,.g{font-family:var(--sym)}
+kbd{display:inline-grid;place-items:center;min-width:1.9em;padding:.12em .45em;border-radius:7px;background:#1d2024;color:#f4f6f7;font-size:.92em;font-weight:600;line-height:1.5;box-shadow:0 2px 0 #000}
+kbd.h{background:var(--hold);color:#04211d;box-shadow:0 2px 0 #148573}
+kbd.t{background:var(--tap);color:#2b1c00;box-shadow:0 2px 0 var(--tapd)}
+kbd.kn{display:inline-block;min-width:1.55em;padding:0 .36em;border-radius:6px;font-size:.9em;line-height:1.45;text-align:center;box-shadow:none;margin:0 .14em}
+#coach kbd.kn{background:var(--cream);color:#29110e}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 22px;border-radius:14px;background:var(--tap);color:#2b1c00;font-weight:800;font-size:18px;box-shadow:0 5px 0 var(--tapd);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tapd)}
+.big small{font-size:14px;font-weight:600;opacity:.75}
+.sub{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid currentColor;font-weight:700;color:inherit;text-decoration:none}
+
+/* ---------- 首頁：岩石山 ---------- */
+.hero{position:relative;overflow:clip;background:linear-gradient(var(--sky1),var(--sky2) 84%);color:var(--onsky);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;padding:26px max(16px,4vw) 0}
+.land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:relative;width:100%;max-width:680px}
+h1{font-size:clamp(36px,6.4vw,56px);line-height:1.08;font-weight:900;letter-spacing:-.01em}
+h1 span{display:inline-block}
+.top>p{margin-top:12px;max-width:32em;font-size:17px;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px}
+#stat{margin-top:14px;font-size:15px;font-weight:600}
+#warn{margin-top:10px;font-size:15px;max-width:36em}
+.mt{position:relative;width:100%;max-width:680px;display:flex;flex-direction:column-reverse;align-items:center}
+.tier{position:relative;width:var(--wd);padding:13px 4.6% 13px 4%}
+.tier+.tier{margin-bottom:-2px}
+.tier:first-child{padding-bottom:24px}
+.tier .rk{position:absolute;inset:0;width:100%;height:100%}
+.tier h3{position:relative;height:31px;padding:3px 4px 0;font-size:15px;line-height:1.4;font-weight:700;color:var(--cream);white-space:nowrap}
+.tier.hl h3{text-align:right}
+.lvs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,1vw,9px)}
+.bd{position:relative;display:grid;justify-items:center;align-content:space-between;min-height:80px;padding:7px 2px 8px;color:var(--ink);background:var(--rock);border-radius:15px 19px 12px 16px;box-shadow:inset 0 5px 0 var(--lit),0 4px 0 var(--deep);transition:transform .12s}
+.bd:nth-child(2n){border-radius:19px 14px 16px 12px}
+.bd:hover{transform:translateY(-3px)}
+.bd b{font:600 clamp(15px,3.1vw,23px)/1.2 var(--sym);white-space:nowrap}
+.bd span{font-size:14px;line-height:1.25;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.bd.lock{background:color-mix(in srgb,var(--rock) 10%,var(--shade));color:color-mix(in srgb,var(--cream) 97%,var(--shade));box-shadow:0 4px 0 var(--deep)}
+.bd.now{background:var(--tap);color:#2b1c00;box-shadow:inset 0 5px 0 #ffe59a,0 4px 0 var(--tapd)}
+.stars{display:flex;gap:2px;height:14px}
+.stars svg{width:14px;height:14px;fill:currentColor}
+.stars svg.no{opacity:.24}
+.bd .hx{position:absolute;bottom:calc(100% - 4px);left:50%;width:min(56px,96%);transform:translateX(-50%);z-index:2;pointer-events:none}
+.flag{position:absolute;bottom:calc(100% - 6px);right:12%;width:34px;height:50px;z-index:1}
+.ground{position:relative;width:100vw;height:26px;background:var(--grass);margin-top:-12px;grid-column:1/-1}
+@media(min-width:1000px){
+  .hero{grid-template-columns:minmax(300px,400px) minmax(0,660px);justify-content:center;align-items:end;gap:0 56px}
+  .top{align-self:center;padding-bottom:40px}
+  .hero .mt{padding-top:46px}
+  .back{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,560px);gap:0 56px;align-items:end}
+  .back .mt{grid-row:1/3;grid-column:2;margin-top:0;padding-top:46px}
+  .back>h2{align-self:end}.back>p{align-self:start;margin-bottom:44px}
+}
+@media(max-width:999px){.hero .st{display:none}.hero .mt{margin-top:34px}}
+@media(max-height:790px){.bd{min-height:70px}.tier{padding-top:10px;padding-bottom:10px}}
+@media(max-width:560px){
+  .bd span{display:none}.bd{min-height:70px}
+  .bd b{font-size:14px}.stars svg{width:11px;height:11px}
+  .tier h3{font-size:14px}
+}
+
+/* ---------- 後山、弱點 ---------- */
+.band{padding:44px max(16px,4vw,(100vw - 1116px)/2)}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15;font-weight:900}
+.band>h2+p{margin-top:8px}
+.back{background:linear-gradient(light-dark(#0b4644,#041f21),light-dark(#2f6d66,#0f4144));color:#e8fbf7;padding-bottom:0;--rock:light-dark(#a58a9b,#5b4a58);--lit:light-dark(#cdb6c4,#7d6a79);--shade:light-dark(#6a5163,#3c2f3a);--deep:light-dark(#36242f,#1d151b)}
+.back .mt{margin-top:70px;max-width:600px}
+.weak{background:var(--deep);color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.weak .chips{margin-top:18px}
+.weak li{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:12px;background:rgb(255 255 255/.1)}
+.weak li b{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--rock);color:var(--ink);font:600 25px/1 var(--sym)}
+.weak .big{margin-top:20px}
+
+/* ---------- 對照表 ---------- */
+.ref{background:linear-gradient(var(--deck),var(--deck2));color:var(--ondeck)}
+.lay{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lay button{min-height:44px;padding:4px 16px;border-radius:12px;background:light-dark(#fff,#3a434c);font-weight:700}
+.lay button[aria-pressed=true]{background:var(--hold);color:#04211d}
+.desk{margin-top:16px}
+.ref svg.kb{display:block;width:100%;max-width:860px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;max-width:860px}
+.info div{padding:10px 12px;border-radius:12px;background:light-dark(#fff,#363f48)}
+.info b{display:block;font:600 30px/1.25 var(--sym)}
+.info p{font-size:14px;line-height:1.45}.info strong{display:block}
+@media(min-width:1000px){
+  .desk{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:stretch}
+  .info{grid-template-columns:minmax(0,1fr);margin-top:0;gap:8px}
+  .info div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+  .info b{font-size:38px;text-align:center}
+}
+.find{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
+.find input{flex:1 1 240px;min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid light-dark(#8a9499,#5d6a74);background:light-dark(#fff,#1b2127);font-size:16px}
+.tbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px 40px;margin-top:14px;align-items:start}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+caption{text-align:left;font-weight:800;font-size:18px;padding:12px 0 6px}
+th,td{padding:5px 6px 5px 0;border-top:1px solid light-dark(#aab3b7,#434e57);text-align:left;vertical-align:middle;font-size:15px;line-height:1.35}
+thead th{font-size:14px;border-top:0}
+th:first-child{width:58px}
+.cp{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:8px;border-radius:10px;background:light-dark(#fff,#3a434c);font:600 21px/1 var(--sym);vertical-align:middle}
+.cp:hover{background:var(--tap);color:#2b1c00}
+.cell{display:flex;align-items:center}
+.help{margin-top:36px}
+.help dl{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0 24px}
+.help dt,.help dd{margin:0;padding:10px 0;border-top:1px solid light-dark(#aab3b7,#434e57)}
+.help dt{font-weight:700}
+@media(max-width:640px){.help dl{grid-template-columns:minmax(0,1fr)}.help dd{border-top:0;padding-top:0}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{flex-direction:column;align-items:flex-start;gap:2px}}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:34px}
+.foot label{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.foot input{width:22px;height:22px;accent-color:#148573}
+
+/* ---------- 遊戲畫面 ---------- */
+#play{position:fixed;inset:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;background:var(--deck)}
+.scene{position:relative;flex:1 1 0;min-height:190px;overflow:clip;background:linear-gradient(var(--sky1),var(--sky2) 88%);color:var(--onsky)}
+.bar{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(12px,2vw)}
+.bar button{min-height:40px;padding:4px 12px;border-radius:11px;background:light-dark(rgb(255 255 255/.62),rgb(0 0 0/.34));font-weight:700;font-size:15px}
+#lvn{font-weight:800;font-size:17px}
+.segs{flex:1 1 170px;margin-left:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:460px}
+.segs span{display:block;font-size:14px;line-height:1.35;font-weight:600;white-space:nowrap}
+.segs .at span{font-weight:900}
+.segs i{display:block;height:9px;border-radius:5px;background:light-dark(rgb(5 46 45/.24),rgb(255 255 255/.2));overflow:hidden}
+.segs i b{display:block;height:100%;width:0;border-radius:5px;background:var(--tap);transition:width .2s}
+.nums{display:flex;gap:14px;margin-left:auto;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+#ask{position:absolute;z-index:3;left:max(16px,3vw);top:62px;display:flex;gap:16px;align-items:center;max-width:min(560px,calc(100% - 32px))}
+#ask>b{flex:none;display:grid;place-items:center;width:clamp(76px,11vh,112px);aspect-ratio:1;border-radius:20px;background:var(--tap);color:#2b1c00;font:500 clamp(42px,6.8vh,68px)/1 var(--sym);box-shadow:0 5px 0 var(--tapd)}
+#ask h2{font-size:clamp(21px,3.2vh,28px)}
+#ask .ks{justify-content:flex-start;gap:6px;margin-top:5px;font-size:17px}
+#ask .tp{margin-top:5px;font-size:16px;line-height:1.4;font-weight:500}
+.line{font:600 clamp(22px,4vh,34px)/1.3 var(--sym);letter-spacing:.02em}
+.line i{font-style:normal;opacity:.66}
+.line u{text-decoration:none;background:var(--tap);color:#2b1c00;border-radius:5px;padding:0 .12em}
+.world{--w:88px;--dy:14px;--p:0;--cx:300px;--cy:104px;position:absolute;left:0;bottom:0;width:0;height:0;transform:translate(calc(var(--cx) - var(--p)*var(--w)),calc(var(--p)*var(--dy) - var(--cy)));transition:transform .3s cubic-bezier(.3,.8,.4,1)}
+.step{position:absolute;left:calc(var(--j)*var(--w));top:calc(var(--j)*var(--dy)*-1);width:calc(var(--w) + 1px);height:900px;background:linear-gradient(90deg,var(--rock) 0 84%,var(--shade) 84%);box-shadow:inset 0 9px 0 var(--lit);border-radius:10px 14px 0 0;color:var(--ink);text-align:center}
+.step:nth-child(3n){background:linear-gradient(90deg,color-mix(in srgb,var(--rock) 88%,var(--shade)) 0 80%,var(--shade) 80%)}
+.step b{display:grid;place-items:center;width:84%;height:74px;font:600 33px/1 var(--sym)}
+.step.ok{background:linear-gradient(90deg,var(--shade) 0 84%,var(--deep) 84%);color:color-mix(in srgb,var(--cream) 82%,var(--shade))}
+.step.slip b::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bad);margin-top:-6px}
+.step.now{background:linear-gradient(90deg,var(--tap) 0 84%,var(--tapd) 84%);box-shadow:inset 0 9px 0 #ffe59a;color:#2b1c00}
+.step.seg::before{content:"";position:absolute;left:-4px;top:-20px;width:7px;height:32px;border-radius:4px;background:var(--deep)}
+.step.shake b{animation:shake .28s}
+.step .flag{right:auto;left:18px;bottom:auto;top:-46px}
+#hy{position:absolute;left:calc((var(--p) - .5)*var(--w) - 4px);top:calc((var(--p) - 1)*var(--dy)*-1 + 5px);width:var(--hw,84px);transform:translate(-50%,-100%);transition:left .26s linear,top .26s linear}
+#hy .hx{display:block;width:100%}
+#hy.hop .hx{animation:hop .28s}
+#hy.no .hx{animation:shake .28s}
+.hx .open{display:none}
+.sing .open{display:inline}.sing .shut{display:none}
+.hx .lid{animation:blink 4.2s infinite}
+#cry{position:absolute;right:calc(100% - 26px);bottom:80%;padding:3px 12px;border-radius:14px 14px 3px 14px;background:#fff;color:#29110e;font-weight:900;font-size:19px;white-space:nowrap}
+@keyframes hop{0%{transform:none}45%{transform:translateY(-26px) rotate(-7deg)}100%{transform:none}}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@keyframes blink{0%,95%,100%{opacity:0}96%,99%{opacity:1}}
+#panel{position:absolute;z-index:5;inset:54px 12px 10px;display:grid;place-items:center;pointer-events:none}
+#panel>div{pointer-events:auto;max-width:min(860px,100%);max-height:100%;overflow:auto;padding:16px 24px 20px;border-radius:20px;background:var(--paper);color:light-dark(#29110e,#e8fbf7);box-shadow:0 7px 0 light-dark(#00000024,#0006);text-align:center}
+#panel h2{font-size:clamp(24px,4vh,32px)}
+#panel p{font-size:16px;line-height:1.5;margin-top:6px}
+#panel .chips{justify-content:center;margin-top:10px;gap:8px}
+#panel li{display:grid;justify-items:center;gap:4px;padding:8px 10px 10px;border-radius:12px;background:light-dark(#fbe3d3,#1c5052);font-size:14px;line-height:1.3;font-weight:600}
+#panel li b{font:600 28px/1.1 var(--sym)}
+.ks{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+#panel .stars{justify-content:center;height:44px;gap:6px;margin:4px 0 6px;color:var(--tapd)}
+#panel .stars svg{width:44px;height:44px;fill:var(--tap);stroke:var(--tapd);stroke-width:1}
+#panel .stars svg.no{fill:none;opacity:.5}
+#panel .acts{justify-content:center;margin-top:14px}
+#coach{flex:none;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 16px;background:var(--deep);color:var(--cream);font-size:18px;line-height:1.35;font-weight:700;text-align:center}
+#coach.bad{background:#a01730;color:#fff}
+#note{flex:none;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:8px 16px;background:#ffe7a3;color:#2b1c00;font-size:16px;line-height:1.45;font-weight:600}
+#note p{max-width:44em}
+#note button{min-height:40px;padding:4px 14px;border-radius:10px;background:#2b1c00;color:#ffe7a3;font-weight:700}
+.deck{flex:none;padding:8px 8px 0;background:linear-gradient(var(--deck),var(--deck2));display:grid;justify-items:center}
+.deck svg{touch-action:none;display:block;width:min(100%,calc(47vh*2.21))}
+#focus{position:absolute;inset:0;z-index:9;display:grid;place-items:center;width:100%;background:rgb(4 33 35/.72);color:#fff;font-size:22px;font-weight:800}
+
+/* ---------- 鍵盤 ---------- */
+.k{cursor:pointer}
+.k rect{fill:#1d2024;stroke:#090a0c;stroke-width:1.5;transition:fill .1s}
+.k text{fill:#f3f5f6;font-family:var(--sym);text-anchor:middle;pointer-events:none}
+.k .m{font-size:21px;font-weight:500}.k .u{font-size:18px;font-weight:500}
+.k .q{font-size:20px;fill:#aeb6bb}
+.k .L{font-size:28px;font-weight:600;display:none}
+.k .c{font-size:18px;font-weight:600;fill:var(--hold)}
+.lay1 .L1,.lay2 .L2{display:inline}
+.lay1 .m,.lay1 .u,.lay1 .c,.lay2 .m,.lay2 .u,.lay2 .c{display:none}
+.k .ar{fill:none;stroke:#aeb8be;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.k .z{font-size:13px;fill:#9fa8ad;display:none}
+.lay1 .z,.lay2 .z{display:inline}
+.k.fresh rect{stroke:var(--tap);stroke-width:4}
+.k.hold rect{fill:var(--hold)}.k.tap rect{fill:var(--tap)}.k.bad rect{fill:var(--bad)}
+.k.hold text,.k.tap text{fill:#0d1a17}
+.k.bad text{fill:#fff}
+.k.down rect{fill:#59636b}.k.down.hold rect{fill:#8df0e0}.k.down.tap rect{fill:#ffe59a}.k.down.bad rect{fill:var(--bad)}
+.k.down{transform:translateY(2px)}
+.pad{fill:light-dark(#cdd2d5,#252c33);stroke:light-dark(#aeb6ba,#161b20);stroke-width:1.5}
+.f,.pm{fill:light-dark(#a4adb2,#4a5660)}.f.hold{fill:var(--hold)}.f.tap{fill:var(--tap)}
+.f.hold,.f.tap{stroke:#0d1a17;stroke-width:1.5}
+.sg{pointer-events:none}
+.sg path.s{stroke:#0d1a17;stroke-width:2;stroke-linejoin:round}
+.sg .hold path.s{fill:var(--hold)}.sg .tap path.s{fill:var(--tap)}.sg .bad path.s{fill:var(--bad)}
+.sg text{font:800 21px var(--ui);text-anchor:middle;fill:#0d1a17}
+.sg .bad text{fill:#fff}
+.sg .go.up{animation:nudge .7s infinite ease-in-out}.sg .go.dn{animation:nudge2 .7s infinite ease-in-out}
+@keyframes nudge{50%{transform:translateY(-8px)}}@keyframes nudge2{50%{transform:translateY(8px)}}
+.cv{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 11;animation:ants .6s linear infinite}
+.cvh{fill:#fff}
+.er{fill:none;stroke:var(--bad);stroke-width:7;stroke-linecap:round}.erh{fill:var(--bad)}
+.er0{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round}
+@keyframes ants{to{stroke-dashoffset:-14}}
+#toast{position:fixed;z-index:20;left:50%;bottom:26px;transform:translateX(-50%);padding:10px 20px;border-radius:12px;background:#12181b;color:#fff;font-weight:700;max-width:calc(100vw - 32px)}
+@media(max-width:620px){
+  .bar{gap:6px 10px}.bar small,.nums{display:none}#lvn{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+  .segs{order:3;flex:1 0 100%;max-width:none;margin-left:0}
+  #ask{top:100px}#panel{top:98px}.world{--w:70px}.step b{font-size:26px;height:62px}
+  #coach{font-size:16px;min-height:60px}
+}
+@media(max-height:680px){#panel{inset:50px 12px 8px}#panel>div{padding:8px 20px 12px}#panel h2{font-size:22px}#panel .chips{margin-top:6px}#panel li{padding:5px 9px 8px}#panel li b{font-size:24px}#panel p{margin-top:3px}#panel .acts{margin-top:7px}#panel .big{min-height:42px;padding:4px 20px}#panel .stars{height:32px;margin:0}#panel .stars svg{width:32px;height:32px}}
+@media(max-height:620px) and (min-width:621px){#ask{top:50px;gap:12px}}
+@media(max-height:620px){#ask .tp{display:none}#coach{min-height:38px;font-size:16px}#panel p.opt{display:none}}
+@media(max-height:760px){#panel li small{display:none}}
+.nb{white-space:nowrap}
+@media(min-width:621px) and (max-width:860px){.nums{display:none}}
+@media(max-width:600px){#cry{right:auto;left:62%;bottom:98%;border-radius:14px 14px 14px 3px}}
+#panel .acts{position:sticky;bottom:-6px;background:var(--paper);box-shadow:0 14px 0 var(--paper)}
+@media(max-width:620px) and (max-height:860px){#panel{inset:50px 12px 8px}#panel>div{padding:8px 20px 12px}#panel h2{font-size:22px}#panel .chips{margin-top:6px}#panel li{padding:5px 9px 8px}#panel li b{font-size:24px}#panel li small{display:none}#panel p{margin-top:3px}#panel .acts{margin-top:7px}#panel .big{min-height:42px;padding:4px 20px}}
+@media(max-height:480px){.scene{min-height:0}#panel{inset:6px 12px}#panel>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;align-items:center;text-align:left}#panel .acts{grid-column:2;grid-row:1/9;margin:0}#panel .chips,#panel .stars{justify-content:flex-start}.deck svg{margin-bottom:-4vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hx .lid{opacity:0}}
+</style>
+<script>if(!CSS.supports('color','light-dark(#000,#fff)')){const d=matchMedia('(prefers-color-scheme:dark)').matches;for(const s of document.querySelectorAll('style'))s.textContent=s.textContent.replace(/light-dark\(((?:[^(),]|\([^()]*\))*),((?:[^(),]|\([^()]*\))*)\)/g,d?'$2':'$1')}</script>
+</head>
+<body>
+
+<main id="home">
+  <section class="hero">
+    <svg class="land" data-land preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 700" aria-hidden="true"></svg>
+    <div class="top">
+      <h1><span>Option 鍵</span><span>打字攀岩</span></h1>
+      <p>按住 Option（<span class="g">⌥</span>）再按別的鍵，就能直接打出 <span class="g">π、©、™</span> 這些符號；再加 Shift（<span class="g">⇧</span>）還有一層。從最下面的石頭開始，跟著箭頭一關一關爬到山頂。</p>
+      <div class="acts">
+        <button class="big" id="go">從第 1 關開始</button>
+        <a class="sub" href="#ref">查對照表</a>
+      </div>
+      <p id="stat"></p>
+      <p id="warn" hidden></p>
+    </div>
+    <div class="mt" id="mt"></div>
+    <div class="ground"></div>
+  </section>
+
+  <section class="band back">
+    <h2>後山（選修）</h2>
+    <p>平常少用，但鍵盤上真的有的符號。爬完第二層就開放。</p>
+    <div class="mt" id="mt2"></div>
+  </section>
+
+  <section class="band weak">
+    <h2>最常卡住的符號</h2>
+    <p id="weakp"></p>
+    <ul class="chips" id="weakl"></ul>
+    <button class="big" id="weakgo" hidden>只練這幾個</button>
+  </section>
+
+  <section class="band ref" id="ref">
+    <h2>對照表</h2>
+    <p>按住實體鍵盤的 <span class="g">⌥</span> 或 <span class="g">⌥⇧</span> 可以看整層；按任何一顆鍵，看它會打出什麼。內容是在 macOS 26 的 ABC 輸入法上逐鍵量出來的。</p>
+    <div class="lay" role="group" aria-label="選擇要看的層">
+      <button id="l0" aria-pressed="false">一般</button>
+      <button id="l1" aria-pressed="true">按住 <span class="g">⌥</span></button>
+      <button id="l2" aria-pressed="false">按住 <span class="g">⌥⇧</span></button>
+    </div>
+    <div class="desk">
+      <svg class="kb" id="kb2" role="img" aria-label="MacBook 鍵盤，顯示每顆鍵的符號"></svg>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+    <div class="find">
+      <label for="q"><b>找符號</b></label>
+      <input id="q" type="search" placeholder="名稱、符號或按鍵" autocomplete="off">
+      <span id="qn"></span>
+    </div>
+    <div class="tbl" id="tbl"></div>
+    <div class="help">
+      <h2>打不出來的時候</h2>
+      <dl>
+        <dt>忘記符號在哪顆鍵</dt><dd>先切到 ABC，再點選單列的輸入法圖示，選「顯示模擬鍵盤」，按住 <span class="g">⌥</span> 或 <span class="g">⌥⇧</span>。橘色框的是死鍵（要再按一個字母才出字）。</dd>
+        <dt>按 <span class="g">⌥</span> 只出現英文字母</dt><dd>現在多半是注音或倉頡輸入法。先切回 ABC 再按。</dd>
+        <dt>想在注音底下插入標點</dt><dd>按 <span class="g">⌥⇧B</span>，會跳出標點符號視窗。</dd>
+        <dt>鍵盤上沒有的符號，像箭頭、打勾</dt><dd>按 fn（地球鍵）加 E，打開字元檢視器搜尋。</dd>
+        <dt>Chrome 裡按了沒反應，或跳出別的功能</dt><dd>擴充功能佔用了那個組合。網址列貼上 chrome://extensions/shortcuts，找到那一格清掉。</dd>
+        <dt>接 Windows 鍵盤，找不到 <span class="g">⌥</span></dt><dd>Alt 就是 <span class="g">⌥</span>，緊貼空白鍵那顆。它外側的 Windows 鍵是 <span class="g">⌘</span>。</dd>
+        <dt>連按兩下 <span class="g">⌥</span> 跳出別的程式</dt><dd>有些程式把它當快速鍵。連續打符號時，<span class="g">⌥</span> 一直按著不用放。</dd>
+      </dl>
+    </div>
+    <div class="foot">
+      <label><input type="checkbox" id="all"> 全部關卡直接解鎖</label>
+      <button class="sub" id="wipe">清除我的紀錄</button>
+      <span>紀錄只存在這個瀏覽器裡。</span>
+    </div>
+  </section>
+</main>
+
+<section id="play" hidden aria-label="打字關卡">
+  <div class="scene" id="scene">
+    <svg class="land" data-land preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 700" aria-hidden="true"></svg>
+    <header class="bar">
+      <button id="quit" tabindex="-1">回首頁 <small>esc</small></button>
+      <span id="lvn"></span>
+      <div class="segs" id="segs"></div>
+      <div class="nums"><span id="acc"></span><span id="combo"></span></div>
+      <button id="snd" aria-pressed="false">音效：關</button>
+    </header>
+    <div class="world" id="world"><div id="steps"></div><div id="hy"></div></div>
+    <div id="ask"></div>
+    <div id="panel"></div>
+    <button id="focus" hidden>點一下這裡，鍵盤才會接回來</button>
+  </div>
+  <div id="note" role="status" hidden></div>
+  <p id="coach" role="status"></p>
+  <div class="deck"><svg class="kb" id="kb" role="img" aria-label="螢幕鍵盤，會標出下一顆要按的鍵"></svg></div>
+</section>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const UA = navigator.userAgent, TOUCH = matchMedia('(pointer:coarse)').matches, APPLE = /Mac|iPhone|iPad/.test(UA), CRM = /Chrome\//.test(UA);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/[^\x00-\x7F\u27E6\u27E7\u3000-\u303F\u3100-\u312F\u4E00-\u9FFF\uFF00-\uFFEF]+/g, '<span class="g">$&</span>').replace(/⟦(.*?)⟧([，。、；：）」]*)/g, '<span class="nb"><kbd class="kn">$1</kbd>$2</span>');   // 中文以外的符號改用系統字型；⟦P⟧ 畫成小鍵帽，後面的標點跟著它走、不會掉到下一行開頭
+const keyed = s => rich(s.replace(/(^|[^0-9A-Za-z.–⁄])([0-9A-Z])(?![0-9A-Za-z.–⁄ªº])/g, '$1⟦$2⟧'));   // 記法裡單獨出現的大寫字母、數字，指的都是鍵
+
+/* ================= 1. 鍵盤資料 =================
+   macOS 26.6 的 ABC 輸入法，2026-12-25 用系統函式 UCKeyTranslate 逐鍵量出來，不是抄網路上的表。
+   每顆鍵：[代碼, 直接按, ⇧, ⌥, ⌥⇧, 手指, 1＝⌥ 是死鍵]。手指 0 左小指…4 左拇指、5 右拇指…9 右小指 */
+const RAW = [
+  [['Backquote','`','~','`','`',0,1],['Digit1','1','!','¡','⁄',0],['Digit2','2','@','™','€',1],['Digit3','3','#','£','‹',2],['Digit4','4','$','¢','›',3],['Digit5','5','%','∞','ﬁ',3],['Digit6','6','^','§','ﬂ',6],['Digit7','7','&','¶','‡',6],['Digit8','8','*','•','°',7],['Digit9','9','(','ª','·',8],['Digit0','0',')','º','‚',9],['Minus','-','_','–','—',9],['Equal','=','+','≠','±',9]],
+  [['KeyQ','q','Q','œ','Œ',0],['KeyW','w','W','∑','„',1],['KeyE','e','E','´','´',2,1],['KeyR','r','R','®','‰',3],['KeyT','t','T','†','ˇ',3],['KeyY','y','Y','¥','Á',6],['KeyU','u','U','¨','¨',6,1],['KeyI','i','I','ˆ','ˆ',7,1],['KeyO','o','O','ø','Ø',8],['KeyP','p','P','π','∏',9],['BracketLeft','[','{','“','”',9],['BracketRight',']','}','‘','’',9],['Backslash','\\','|','«','»',9]],
+  [['KeyA','a','A','å','Å',0],['KeyS','s','S','ß','Í',1],['KeyD','d','D','∂','Î',2],['KeyF','f','F','ƒ','Ï',3],['KeyG','g','G','©','˝',3],['KeyH','h','H','˙','Ó',6],['KeyJ','j','J','∆','Ô',6],['KeyK','k','K','˚','\uF8FF',7],['KeyL','l','L','¬','Ò',8],['Semicolon',';',':','…','Ú',9],['Quote','\'','"','æ','Æ',9]],
+  [['KeyZ','z','Z','Ω','¸',0],['KeyX','x','X','≈','˛',1],['KeyC','c','C','ç','Ç',2],['KeyV','v','V','√','◊',3],['KeyB','b','B','∫','ı',3],['KeyN','n','N','˜','˜',6,1],['KeyM','m','M','µ','Â',6],['Comma',',','<','≤','¯',7],['Period','.','>','≥','˘',8],['Slash','/','?','÷','¿',9]]
+];
+const DEAD = {
+  '´':['KeyE','áéíóúÁÉÍÓÚ','aeiouAEIOU','尖音符','記 é：尖音符就放在 E'],
+  '`':['Backquote','àèìòùÀÈÌÒÙ','aeiouAEIOU','重音符','esc 下面、1 左邊那顆就是它自己'],
+  '¨':['KeyU','äëïöüÿÄËÏÖÜŸ','aeiouyAEIOUY','兩點（分音符）','記 ü：兩點就放在 U'],
+  'ˆ':['KeyI','âêîôûÂÊÎÔÛ','aeiouAEIOU','帽子（抑揚符）','記 î：帽子就放在 I'],
+  '˜':['KeyN','ãñõÃÑÕ','anoANO','波浪符','記 ñ：波浪就放在 N']
+};
+const PUN = {Backquote:' 1 左邊⟦`⟧',Minus:'減號⟦-⟧',Equal:'等號⟦=⟧',BracketLeft:'左方括號⟦[⟧',BracketRight:'右方括號⟦]⟧',Backslash:'反斜線⟦\\⟧',Semicolon:'分號⟦;⟧',Quote:"撇號⟦'⟧",Comma:'逗號⟦,⟧',Period:'句點⟦.⟧',Slash:'斜線⟦/⟧',Space:'空白鍵'};
+const FIN = ['左手小指','左手無名指','左手中指','左手食指','左手拇指','右手拇指','右手食指','右手中指','右手無名指','右手小指'];
+
+const KEY = {}, CH = {' ':[{code:'Space'}]};
+for (const row of RAW) for (const [code,b,u,o,s,f,dead] of row) {
+  const cap = /^Key/.test(code) ? b.toUpperCase() : b;
+  KEY[code] = {code,b,u,o,s,f,dead:!!dead,cap,say:PUN[code] || ` ⟦${cap}⟧`,tag:PUN[code] ? PUN[code].split('⟦')[0] : cap};   // say 給句子用、tag 給箭頭牌子用
+}
+KEY.Space = {code:'Space',b:' ',u:' ',o:'\u00a0',s:'\u00a0',f:4,cap:'空白鍵',say:'空白鍵',tag:'空白鍵'};
+const add = (c,st) => { if (!(c in CH)) CH[c] = st; };
+for (const k of Object.values(KEY)) if (k.code !== 'Space') { add(k.b,[{code:k.code}]); add(k.u,[{code:k.code,shift:true}]); }
+for (const k of Object.values(KEY)) if (k.code !== 'Space') { if (!k.dead) add(k.o,[{code:k.code,alt:true}]); add(k.s,[{code:k.code,alt:true,shift:true}]); }
+const ACC = {};
+for (const [m,[code,to,from]] of Object.entries(DEAD)) [...to].forEach((c,i) => { const v = CH[from[i]][0]; add(c,[{code,alt:true},{...v}]); ACC[c] = [m,from[i]]; });
+
+/* 名稱與記法 */
+const INFO = {
+'≤':['小於等於','「<」在逗號上面，底下加條線'],'≥':['大於等於','「>」在句點上面，底下加條線'],'≠':['不等於','等號加一槓'],'÷':['除號','斜線本來就是除'],
+'π':['圓周率','P 就是 Pi'],'√':['根號','V 的右邊拉長就是根號'],'∑':['總和','W 往右轉 90 度就是 ∑'],'∞':['無限大','五，念起來像「無」限大'],'≈':['約等於','算 x 的時候常寫 x ≈ 多少'],
+'©':['版權','G 裡面藏著一個小 c'],'®':['註冊商標','R 就是 Registered'],'™':['商標','TM 剛好兩個字母，在 2'],'•':['項目圓點','「*」在 8 上面，縮成一個點'],'…':['刪節號','這顆鍵有冒號的兩點，再多一點'],
+'¥':['日圓、人民幣','Y 就是 Yen'],'£':['英鎊','英國鍵盤的 3 上面印的就是 £'],'¢':['美分','$ 在 4 上面，零錢也在 4'],'§':['條文、章節','6 的圈圈上下疊兩個'],'¶':['段落','7 的頭塗滿，再多一隻腳'],
+'Ω':['歐姆、Omega','希臘字母最後一個，對到英文最後的 Z'],'µ':['微（micro）','M 就是 micro'],'∆':['變化量 Delta','J 想成 Jump，跳一下就有變化。跟希臘字母 Δ 不同字'],'ƒ':['函數','F 就是 function'],'∂':['偏微分','D 就是微分的 d'],'∫':['積分','B 想成 Bounds，積分的上下界'],
+'–':['短破折號','減號拉長一點，寫範圍用：9–12'],'“':['左雙引號','「[」是開頭，“ 也是開頭'],'‘':['左單引號','雙引號右邊那顆，管單引號'],'«':['左雙角引號','法文的開頭引號，在 return 上面那顆'],
+'—':['長破折號','短的加 ⇧，再拉長'],'”':['右雙引號','開頭的 “ 加 ⇧ 就收尾'],'’':['右單引號','開頭的 ‘ 加 ⇧ 就收尾，it’s 也用它'],'»':['右雙角引號','開頭的 « 加 ⇧ 就收尾'],
+'±':['正負號','「+」本來就是 ⇧ 加等號，再按住 ⌥'],'°':['度','⌥8 是實心點，加 ⇧ 變空心圈'],'€':['歐元','€ 有兩條橫線，在 2'],'∏':['連乘','長得像大寫的 π，所以加 ⇧'],'‰':['千分號','R 想成 Rate，比率'],
+'å':['上圈 a','A 頭上戴圈，北歐用'],'ø':['斜線 o','O 加一撇，丹麥和挪威用'],'æ':['ae 連字','跟 A 同一排，return 左邊那顆'],'œ':['oe 連字','Q 就像 o 拖著一條尾巴'],'ß':['德文 Eszett（ss）','念起來就是 s，所以放在 S。沒有這個字時用 ss 代替'],'ç':['軟音 c','C 加一條小尾巴'],
+'Å':['大寫上圈 A','å 加 ⇧，也是長度單位「埃」'],'Ø':['大寫斜線 O','ø 加 ⇧，常拿來代替直徑符號'],'Æ':['大寫 AE 連字','æ 加 ⇧'],'Œ':['大寫 OE 連字','œ 加 ⇧'],'Ç':['大寫軟音 C','ç 加 ⇧'],
+'¡':['倒驚嘆號','「!」就在 1 上面，倒過來'],'¿':['倒問號','「?」是 ⇧ 加斜線，再按住 ⌥ 就倒過來'],'†':['劍號','t 長得就像一把劍，註腳用'],'‡':['雙劍號','7 的橫線多畫一條。註腳順序是 *、†、‡，它排第三'],
+'Á':['大寫 A 加尖音','一鍵版，在 Y'],'Í':['大寫 I 加尖音','S、D、F 連三顆：Í Î Ï'],'Î':['大寫 I 加帽子','S、D、F 的中間那顆'],'Ï':['大寫 I 加兩點','S、D、F 的最後一顆'],'Â':['大寫 A 加帽子','一鍵版，在 M'],
+'Ó':['大寫 O 加尖音','H、J、L 三顆剛好是 Ó Ô Ò'],'Ô':['大寫 O 加帽子','H、J、L 的中間那顆'],'\uF8FF':['Apple 標誌','只有 Apple 裝置看得到，別人看是方塊'],'Ò':['大寫 O 加重音','H、J、L 的最後一顆'],'Ú':['大寫 U 加尖音','L 右邊那顆'],
+'´':['尖音符（單獨）','⌥E 會等你按母音，加 ⇧ 就直接出字'],'¨':['兩點（單獨）','⌥U 會等母音，加 ⇧ 就直接出字'],'ˆ':['帽子（單獨）','⌥I 會等母音，加 ⇧ 就直接出字'],'˜':['波浪符（單獨）','⌥N 會等字母，加 ⇧ 就直接出字'],'`':['重音符（單獨）','跟直接按一樣，所以關卡不考'],
+'ˇ':['倒帽子（caron）','跟注音三聲同一個符號'],'˝':['雙尖音符','匈牙利文 ő 頭上那兩撇'],'¸':['軟音符（單獨）','ç 底下的小尾巴，在 Z'],'˛':['反尾形符','波蘭文 ą 的小尾巴，在 ¸ 右邊'],'◊':['菱形','V 上面蓋一個倒過來的，圍成菱形'],
+'¯':['長音符','拼音 ā 頭上那條'],'˘':['短音符','在長音符 ¯ 的右邊'],'˙':['上圓點','跟注音輕聲同一個符號'],'˚':['上圓圈','å 頭上的那個圈'],'¬':['邏輯「非」','L 轉半圈'],
+'⁄':['分數斜線','寫 1⁄2 用的，在 1'],'‹':['左單角引號','3 和 4 是一對'],'›':['右單角引號','3 和 4 是一對'],'‚':['下單引號','長得像逗號，德文在引號裡再引用時，開頭用它'],'„':['下雙引號','德文的開頭引號，貼在下面'],
+'ﬁ':['fi 連字','five 的開頭就是 fi，在 5'],'ﬂ':['fl 連字','接在 ﬁ 右邊'],'ı':['沒有點的 i','土耳其文用'],'·':['間隔號','外文人名中間隔開的那一點'],'ª':['陰性序數','西班牙文陰性的「第一」寫 1.ª，跟 0 是一對'],'º':['陽性序數','0 縮小放上面，跟 9 是一對']
+};
+const info = c => INFO[c] || (ACC[c] ? [`${ACC[c][1]} 加${DEAD[ACC[c][0]][3]}`, DEAD[ACC[c][0]][4]] : [c === ' ' ? '空白' : '一般字', '']);
+const special = c => !!(ACC[c] || (CH[c] && CH[c][0].alt));
+const keysOf = c => CH[c].map(s => (s.alt?'⌥':'') + (s.shift?'⇧':'') + KEY[s.code].cap).join(' 再 ');
+const chips = (c,mid) => CH[c].map((s,i) => (i ? `<span>${mid}</span>` : '') + (s.alt?'<kbd class="h">⌥</kbd>':'') + (s.shift?'<kbd class="h">⇧</kbd>':'') + `<kbd class="t">${esc(KEY[s.code].cap)}</kbd>`).join('');
+
+/* ================= 2. 關卡 ================= */
+const MAIN = [
+ {n:'第一層：長得像的',lv:[
+  {id:'a1',t:'比大小',s:'≤≥≠÷',tip:'看鍵帽就有線索：逗號上面是「<」，句點上面是「>」，斜線就是除。'},
+  {id:'a2',t:'數學常客',s:'π√∑∞≈',tip:'P 是 Pi，V 像根號，W 轉 90 度就是 ∑。'},
+  {id:'a3',t:'標章和圓點',s:'©®™•…',tip:'G 裡面藏著小 c，R 是 Registered，TM 兩個字母在 2。'},
+  {id:'a4',t:'錢和條文',s:'¥£¢§¶',tip:'Y 是 Yen；$ 在 4 上面，所以 ¢ 也在 4。'},
+  {id:'a5',t:'實戰一',show:'x ≥ 0',p:[['x ≥ 0','8 ÷ 2 = 4'],['π ≈ 3.14','a ≠ b','wait…'],['√2 ≈ 1.41','1 ≤ n ≤ 9','© 2026','¥300']],tip:'把符號放進句子裡。一般字自己打，箭頭只管符號。'}]},
+ {n:'第二層：理工和標點',lv:[
+  {id:'b1',t:'理工課本',s:'Ωµ∆ƒ∂∫',tip:'M 是 micro，D 是微分，F 是 function。'},
+  {id:'b2',t:'開頭引號',s:'–“‘«',tip:'開頭的符號只要 ⌥。收尾的下一關再加 ⇧。'},
+  {id:'b3',t:'加 ⇧ 收尾',s:'—”’»',tip:'跟上一關同樣四顆鍵，多按一個 ⇧。'},
+  {id:'b4',t:'加 ⇧ 常用',s:'±°€∏‰',tip:'± 是「+」再按住 ⌥，° 是空心的 •。'},
+  {id:'b5',t:'實戰二',show:'25 °C',p:[['(25 ± 1) °C','10 µF'],['“Hello”','9–11 am','∆t ≤ 5 µs'],['4.7 kΩ ± 5%','it’s €49','yes — no']],tip:'單位、範圍、引號，寫報告最常用到的組合。'}]},
+ {n:'第三層：歐洲字母',lv:[
+  {id:'c1',t:'小寫',s:'åøæœßç',tip:'多半就在長得像或念起來像的那顆：å 在 A，ß 在 S，ç 在 C。'},
+  {id:'c2',t:'大寫',s:'ÅØÆŒÇ',tip:'同一顆鍵加 ⇧，就變大寫。'},
+  {id:'c3',t:'倒號劍號',s:'¡¿†‡',tip:'¡ 跟「!」同一顆，只要按住 ⌥；¿ 跟「?」同一顆，還要加 ⇧。'},
+  {id:'c4',t:'實戰三',show:'Straße',p:[['Straße','façade'],['¡Hola!','cœur','Åland'],['¿Sabes?','smørbrød','Ça va?','Æsop']],tip:'德文的街、法文的心、挪威的開口三明治。'}]},
+ {n:'第四層：死鍵，分兩步',lv:[
+  {id:'d1',t:'尖音 ´',s:'éáíóú',tip:'⌥E 是「死鍵」：平常打字會先冒出 ´，等你補母音。放開 ⌥ 再按字母。'},
+  {id:'d2',t:'兩點和波浪',s:'üöïñã',tip:'¨ 在 U，˜ 在 N。一樣先按死鍵，放開，再按字母。'},
+  {id:'d3',t:'帽子和重音',s:'êôûèà',tip:'帽子 ˆ 在 I；重音就在 1 左邊那顆，esc 的正下方。'},
+  {id:'d4',t:'實戰四',show:'café',p:[['café','jalapeño'],['Zürich','crème brûlée'],['déjà vu','São Paulo','Pokémon','naïve']],tip:'菜單和地名最常碰到這些字。'}]},
+ {n:'',lv:[
+  {id:'e1',t:'總驗收',show:'山頂',ex:[['a','b'],['c','d']],p:[null,null,['“π ≈ 3.14”','20 °C ≤ T','café — €3']],tip:'四層混在一起考，一開始都沒有箭頭。卡住按 return，超過 10 秒也會自己出來。'}]}
+];
+const BACK = [
+ {n:'一鍵大寫和單獨的記號',lv:[
+  {id:'r1',t:'S D F 連發',s:'ÍÎÏÁÂ',tip:'S、D、F 連三顆是 Í Î Ï。Á 在 Y，Â 在 M。'},
+  {id:'r2',t:'H 到 ;',s:'ÓÔ\uF8FFÒÚ',tip:'從 H 一路往右：Ó、Ô、Apple 標誌、Ò、Ú。'},
+  {id:'r3',t:'死鍵加 ⇧',s:'´¨ˆ˜',tip:'死鍵加上 ⇧ 就不等字母了，直接出字。'},
+  {id:'r4',t:'左手冷門',s:'ˇ˝¸˛◊',tip:'都要加 ⇧。T、G、Z、X、V 五顆。'}]},
+ {n:'浮在上面、貼在下面',lv:[
+  {id:'r5',t:'右手冷門',s:'¯˘˙˚¬',tip:'逗號和句點要加 ⇧；H、K、L 只要 ⌥。'},
+  {id:'r6',t:'冷門引號',s:'⁄‹›‚„',tip:'都要加 ⇧。1、3、4、0 在數字列，„ 在 W。'},
+  {id:'r7',t:'連字和序數',s:'ﬁﬂı·ªº',tip:'9 和 0 是一對：ª、º。ﬁ、ﬂ 在 5、6，要加 ⇧。'}]},
+ {n:'',lv:[
+  {id:'r8',t:'總驗收',show:'後山頂',ex:[['r1','r2','r3'],['r4','r5'],['r6','r7']],p:[null,null,null],tip:'後山全部混在一起，一開始沒有箭頭。卡住按 return，超過 10 秒也會自己出來。'}]}
+];
+const LV = {}, SEQ = [MAIN,BACK].map(m => m.flatMap(t => t.lv));
+SEQ.forEach((a,b) => a.forEach((l,i) => { l.no = (b?'後山 ':'第 ') + (i+1) + (b?'':' 關'); l.syms = l.s ? [...l.s] : []; l.back = !!b; l.i = i; LV[l.id] = l; }));
+const TOTAL = new Set(Object.values(LV).flatMap(l => l.syms)).size;
+const MODE = ['show','late','none'], MNAME = ['跟著箭頭','箭頭慢半拍','自己來'], LATE = 2500, RESCUE = 10000;
+
+/* ================= 3. 紀錄 ================= */
+const SKEY = 'opt-climb-v1';
+let S = {lv:{},sym:{},snd:false,all:false};
+const num = (v,max) => Math.min(max,Math.max(0,+v || 0));
+function read() {                                                               // 只留認得的關卡和符號，紀錄壞掉也開得了頁
+  let d = {}; try { d = JSON.parse(localStorage.getItem(SKEY)) || {}; } catch {}
+  const o = {lv:{},sym:{},snd:d.snd === true,all:d.all === true};
+  for (const [k,v] of Object.entries(d.lv || {})) if (Object.hasOwn(LV,k) && num(v?.st,3) >= 1) o.lv[k] = {st:num(v.st,3)|0,avg:num(v.avg,15)};
+  for (const [k,v] of Object.entries(d.sym || {})) if (Object.hasOwn(CH,k) && num(v?.n,1e6)+num(v?.e,1e6) > 0) o.sym[k] = {n:num(v.n,1e6)|0,e:num(v.e,1e6)|0,ms:num(v.ms,15000)|0,...(v.k ? {k:1} : {})};
+  return o;
+}
+S = read();
+addEventListener('storage', e => { if (e.key !== SKEY && e.key !== null) return; S = read(); drawSnd(); if (view === 'home') drawHome(); });   // 開兩個分頁玩，紀錄不會互相蓋掉
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch {} };
+const done = id => (S.lv[id]?.st || 0) > 0;
+const isOpen = l => S.all || (l.i === 0 ? (!l.back || done('b5')) : done(SEQ[l.back?1:0][l.i-1].id));
+const nextLv = () => SEQ[0].find(l => !done(l.id)) || SEQ[1].find(l => !done(l.id)) || null;
+const learned = () => Object.entries(S.sym).filter(([,v]) => v.k).map(([c]) => c);
+const weak = () => Object.entries(S.sym).filter(([c,v]) => CH[c] && (v.e/(v.n+v.e) >= .1 || v.ms > 4000))   // 錯的比例降到一成以下就算練熟，從清單拿掉
+  .map(([c,v]) => [c, v.e/(v.n+v.e) + Math.min(v.ms||0,9000)/30000]).sort((a,b) => b[1]-a[1]).slice(0,6).map(a => a[0]);
+
+/* ================= 4. 畫圖：背景、蹄兔、鍵盤 ================= */
+const STAR = 'M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z';
+const stars = n => `<i class="stars" role="img" aria-label="${n} 顆星">${[1,2,3].map(i => `<svg viewBox="0 0 24 24" class="${i<=n?'':'no'}"><path d="${STAR}"/></svg>`).join('')}</i>`;
+const ROCK = '<svg class="rk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100L2 13Q2.300 0 6 0H94Q97.700 0 98 13L100 100Z" fill="var(--shade)"/><path d="M98 13L100 100H97.600L96 17Q95.700 7 93 7Q97 6 98 13Z" fill="var(--deep)"/><path d="M1.900 17L2 13Q2.300 0 6 0H94Q97.700 0 98 13L98.100 17Q97 7 93 7H7Q3 7 1.900 17Z" fill="var(--lit)"/></svg>';
+const FLAG = '<svg class="flag" viewBox="0 0 34 50" aria-hidden="true"><path d="M7 3v47" stroke="var(--deep)" stroke-width="4" stroke-linecap="round"/><path d="M9 4l23 8-23 9z" fill="var(--tap)"/><path d="M9 13l23-1-23 9z" fill="var(--tapd)"/></svg>';
+const HX = `<svg class="hx" viewBox="0 0 132 100" aria-hidden="true">
+<path d="M22 80h23l3 12c0 3-2 5-5 5H21c-4 0-6-4-4-7zM76 80h20l5 11c1 3-1 6-4 6H76c-4 0-6-3-5-6z" fill="#4a2a19"/>
+<path d="M11 66C6 40 27 21 56 21c17 0 29 5 36 14 9 11 9 29 4 41-4 9-13 13-25 13H34C20 89 13 79 11 66Z" fill="#a67c61"/>
+<path d="M11 66c2 13 9 23 23 23h37c12 0 21-4 25-13 2-5 3-10 3-15-13 11-32 16-51 14C30 73 17 73 11 66Z" fill="#855c45"/>
+<path d="M40 25c9-4 19-4 27-1-5 6-19 8-27 1Z" fill="#ecd3ae"/>
+<path d="M78 35C79 20 92 11 106 13c13 2 21 11 23 21 2 9-3 15-13 17-17 4-39 1-38-16Z" fill="#b78c6e"/>
+<path d="M80 43c4 10 21 12 36 8 6-1 10-4 12-8-12 4-32 6-48 0Z" fill="#94694f"/>
+<circle cx="89" cy="15" r="9" fill="#855c45"/><circle cx="90" cy="16.500" r="5" fill="#dca78c"/>
+<ellipse cx="106" cy="23" rx="9" ry="4" fill="#f3dfc1"/>
+<circle cx="107" cy="30.500" r="4.800" fill="#180d09"/><circle cx="108.800" cy="28.700" r="1.600" fill="#fff"/>
+<ellipse class="lid" cx="107" cy="30.500" rx="5.400" ry="5.200" fill="#b78c6e" opacity="0"/>
+<ellipse cx="126" cy="34" rx="4.600" ry="3.700" fill="#180d09"/>
+<g class="shut"><path d="M112 43c6 2 12 0 15-5" fill="none" stroke="#3a1f12" stroke-width="2.400" stroke-linecap="round"/></g>
+<g class="open"><path d="M108 41c7 1 14-1 19-4 1 9-3 17-10 17-6 0-9-6-9-13Z" fill="#4b1420"/><path d="M119 39l1.500 6 2.500-7z" fill="#fff"/><path d="M111 50c3-3 8-3 11 0-1 3-3 4-5 4s-5-1-6-4Z" fill="#ee7f86"/></g>
+<path d="M113 39l-19 3M113 42l-17 8" stroke="#f9edde" stroke-width="1.500" stroke-linecap="round"/>
+</svg>`;
+const acacia = (x,y,k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="var(--tree)"><path d="M-4 0c2-24-10-34-20-46l5-3c9 9 14 14 18 24 3-14 9-22 20-32l4 4C12-40 5-26 6 0z"/><path d="M-62-46c8-16 40-26 64-26s54 8 62 24c-20 6-40 3-62 3s-44 5-64-1Z"/></g>`;
+for (const el of document.querySelectorAll('[data-land]')) {
+  let s = '<g class="st" fill="var(--star)">';
+  for (let i = 0; i < 30; i++) s += `<circle cx="${(i*137)%1200}" cy="${6+(i*89)%150}" r="${1+i%3*.7}"/>`;
+  el.innerHTML = s + `</g><circle cx="1010" cy="150" r="62" fill="var(--sun)"/>
+  <path d="M0 520c120-70 210-90 330-60 90 22 150-60 260-66 130-8 180 70 300 62 120-8 190-70 310-40v284H0z" fill="var(--far)"/>
+  <path d="M0 600c160-60 260-20 380-34 140-16 210-66 350-44 170 26 280 24 470-26v204H0z" fill="var(--mid)"/>
+  ${el.closest('#play') ? acacia(560,590,.5) : acacia(96,618,1.05) + acacia(330,592,.5)}${acacia(1120,560,.8)}`;
+}
+
+function board(svg, onTap) {
+  const U = 60, P = 14, W = 14.5*U + P*2, B = 5*U + P, H = B + 96, pos = {};
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const box = (c,x,y,w,h,body) => { pos[c] = {x,y,w,h,cx:x+w/2,cy:y+h/2,r:Math.round((y-P)/U)}; return `<g class="k" data-c="${c}"><rect x="${x+2.5}" y="${y+2.5}" width="${w-5}" height="${h-5}" rx="8"/>${body}</g>`; };
+  const t = (cls,x,y,s) => `<text class="${cls}" x="${x}" y="${y}">${esc(s)}</text>`;
+  let out = '';
+  RAW.forEach((row,r) => {
+    let x = P; const y = P + r*U;
+    const mod = (c,s,w) => { out += box(c,x,y,w*U,U,t('q',x+w*U/2,y+37,s)); x += w*U; };
+    if (r === 1) mod('Tab','⇥',1.5); if (r === 2) mod('CapsLock','⇪',1.75); if (r === 3) mod('ShiftLeft','⇧',2.25);
+    for (const [c,b,u,o,s] of row) {
+      const L = /^Key/.test(c), m = x + U/2;
+      out += box(c,x,y,U,U,(L ? t('m',m,y+37,u) : t('u',m,y+25,u)+t('m',m,y+48,b)) + t('L L1',m,y+44,o) + t('L L2',m,y+44,s) + t('z',x+12,y+18,L?u:b) + `<text class="c" x="${x+U-14}" y="${y+U-10}"></text>`);
+      x += U;
+    }
+    if (r === 0) mod('Backspace','⌫',1.5); if (r === 2) mod('Enter','return',1.75); if (r === 3) mod('ShiftRight','⇧',2.25);
+  });
+  { let x = P; const y = P + 4*U;
+    for (const [c,s,w] of [['Fn','fn',1],['ControlLeft','⌃',1],['AltLeft','⌥',1],['MetaLeft','⌘',1.25],['Space','',5],['MetaRight','⌘',1.25],['AltRight','⌥',1]]) { out += box(c,x,y,w*U,U,t('q',x+w*U/2,y+37,s)); x += w*U; }
+    const ar = (c,ax,ay,d) => box(c,ax,ay,U,30,`<path class="ar" transform="translate(${ax+U/2} ${ay+15}) rotate(${d})" d="M-5 3L0-3L5 3"/>`);
+    out += ar('ArrowLeft',x,y+30,-90) + ar('ArrowUp',x+U,y,0) + ar('ArrowDown',x+U,y+30,180) + ar('ArrowRight',x+2*U,y+30,90);
+  }
+  const tx = pos.Space.cx - 190;
+  out += `<path class="pad" d="M${tx} ${H}V${B+20}a12 12 0 0 1 12-12h356a12 12 0 0 1 12 12V${H}z"/>`;
+  const hand = (cx,dir,base) => `<rect class="pm" x="${dir > 0 ? cx-64 : cx-26}" y="${H-24}" width="90" height="60" rx="16"/>` + [[-56,34],[-34,48],[-12,55],[10,48],[34,30]].map(([dx,h],i) => {
+    const x = cx + dir*dx - 8, f = dir > 0 ? base+i : base-i;
+    return `<rect class="f" data-f="${f}" x="${x}" y="${H-10-h}" width="17" height="${h+24}" rx="8.500"${i===4?` transform="rotate(${dir*32} ${x+8} ${H})"`:''}/>`; }).join('');
+  out += hand(pos.Space.cx-86,1,0) + hand(pos.Space.cx+86,-1,9);
+  svg.innerHTML = out + '<g class="sg"></g>';
+  svg.addEventListener('pointerdown', e => { const g = e.target.closest('.k'); if (g) { e.preventDefault(); onTap(g.dataset.c,e); } });
+  const K = Object.fromEntries([...svg.querySelectorAll('.k')].map(g => [g.dataset.c,g])), sg = svg.querySelector('.sg'), F = [...svg.querySelectorAll('.f')];
+
+  const wide = s => [...s].reduce((a,c) => a + (c.charCodeAt(0) > 255 ? 21 : 12.5), 0) + 26;
+  function sign([code,text,kind,active]) {                                       // 箭頭牌子：預設在鍵的上方往下指；數字列和最底排改在下方往上指
+    const p = pos[code], dn = p.r === 0 || p.r === 4, w = wide(text), h = 40, x = Math.max(4, Math.min(W-w-4, p.cx-w/2));
+    const y = dn ? p.y+p.h+13 : p.y-h-13, a = Math.max(x+18, Math.min(x+w-18, p.cx)), r = 10;
+    const d = dn ? `M${x+r} ${y}H${a-13}L${a} ${y-16}L${a+13} ${y}H${x+w-r}q${r} 0 ${r} ${r}V${y+h-r}q0 ${r} ${-r} ${r}H${x+r}q${-r} 0 ${-r} ${-r}V${y+r}q0 ${-r} ${r} ${-r}z`
+                 : `M${x+r} ${y}H${x+w-r}q${r} 0 ${r} ${r}V${y+h-r}q0 ${r} ${-r} ${r}H${a+13}L${a} ${y+h+16}L${a-13} ${y+h}H${x+r}q${-r} 0 ${-r} ${-r}V${y+r}q0 ${-r} ${r} ${-r}z`;
+    return `<g class="${kind}"><g class="${active?'go':'calm'} ${dn?'dn':'up'}"><path class="s" d="${d}"/><text x="${x+w/2}" y="${y+28}">${esc(text)}</text></g></g>`;
+  }
+  const head = (x,y,ux,uy,cls) => `<path class="${cls}" d="M${x} ${y}L${x-ux*22-uy*12} ${y-uy*22+ux*12}L${x-ux*22+uy*12} ${y-uy*22-ux*12}z"/>`;
+  function lead(a,b) {                                                          // 帶路虛線：沿著最底排走，再從下面接到目標鍵（最上排接到牌子）
+    const A = pos[a], Z = pos[b], dx = Z.cx-A.cx, far = Math.abs(dx) > 70, y = Z.r === 0 ? Z.y+Z.h+57 : Z.y+Z.h-4;
+    const sx = far ? A.cx+Math.sign(dx)*A.w/2 : A.cx, sy = far ? A.cy : A.y;
+    return `<path class="cv" d="M${sx} ${sy}C${sx+dx*.6} ${sy} ${Z.cx} ${far ? A.cy : (sy+y)/2} ${Z.cx} ${y+18}"/>` + head(Z.cx,y,0,-1,'cvh');
+  }
+  function wrong(a,b) {                                                         // 按錯：從按到的鍵指到對的鍵
+    const A = pos[a], Z = pos[b], n = Math.hypot(Z.cx-A.cx,Z.cy-A.cy) || 1, cx = (A.cx+Z.cx)/2, cy = (A.cy+Z.cy)/2 - Math.min(70,n*.16);
+    const out = (p,x,y,g) => { const dx = x-p.cx, dy = y-p.cy, k = Math.min((p.w/2-g)/Math.max(Math.abs(dx),.01),(p.h/2-g)/Math.max(Math.abs(dy),.01),1); return [p.cx+dx*k,p.cy+dy*k]; };
+    const [sx,sy] = out(A,cx,cy,8), [ex,ey] = out(Z,cx,cy,4), m = Math.hypot(ex-cx,ey-cy) || 1, ux = (ex-cx)/m, uy = (ey-cy)/m, d = `M${sx} ${sy}Q${cx} ${cy} ${ex-ux*16} ${ey-uy*16}`;
+    return `<path class="er0" d="${d}"/><path class="er" d="${d}"/>` + head(ex,ey,ux,uy,'erh');
+  }
+  function paint(o) {
+    svg.classList.toggle('lay1', o.layer === 1); svg.classList.toggle('lay2', o.layer === 2);
+    for (const c in K) {
+      const l = K[c].classList;
+      l.toggle('hold', !!o.hold?.includes(c)); l.toggle('tap', o.tap === c); l.toggle('bad', !!o.bad?.includes(c)); l.toggle('down', !!o.down?.has(c)); l.toggle('fresh', !!o.fresh?.has(c));
+      const q = K[c].querySelector('.c'); if (q) q.textContent = o.corner?.[c] || '';
+    }
+    for (const f of F) { const i = +f.dataset.f; f.classList.toggle('hold', !!o.fh?.includes(i)); f.classList.toggle('tap', o.ft === i); }
+    sg.innerHTML = (o.curve ? lead(...o.curve) : '') + (o.err ? wrong(...o.err) : '') + (o.signs || []).map(sign).join('');
+  }
+  return {paint,pos,U};
+}
+
+/* ================= 5. 聲音（預設關） ================= */
+let AC = null;
+const NOTE = [523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51];
+function beep(f, at = 0, len = .12, vol = .12, type = 'triangle') {
+  if (!S.snd) return;
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0008,t+len);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t+len+.02);
+  } catch {}
+}
+
+/* ================= 6. 遊戲 ================= */
+const mods = {alt:false,shift:false}, latch = {alt:false,shift:false}, held = new Set(), down = new Set();
+let G = null, timer = 0, view = 'home', solo = 0, used = false, waitT = 0, errT = 0;
+const KB = board($('#kb'), tapKey), KB2 = board($('#kb2'), c => refTap(c));
+$('#hy').innerHTML = HX;
+const mode = () => G.lv.ex ? 'none' : MODE[G.r];
+const cur = () => G.items[G.i];
+const altOn = () => mods.alt || !!latch.alt, shiftOn = () => mods.shift || !!latch.shift;
+const pick = (a,n) => { a = [...a]; const o = []; while (a.length && o.length < n) o.push(a.splice(Math.random()*a.length|0,1)[0]); return o; };
+function mix(a) {                                                               // 洗牌，盡量不要同一個連續出現
+  let best = a, score = 99;
+  for (let k = 0; k < 40 && score; k++) { const b = pick(a,a.length), s = b.filter((c,i) => i && c === b[i-1]).length; if (s < score) { best = b; score = s; } }
+  return best;
+}
+const item = (ch,seg = 0) => ({ch,st:CH[ch],sp:special(ch),seg,miss:0,help:false});
+function build(lv,r) {
+  if (lv.p?.[r]) return lv.p[r].flatMap((s,i) => [...s].map(c => item(c,i)));
+  if (lv.ex) return pick([...new Set(lv.ex[r].flatMap(g => Object.values(LV).filter(l => l.id === g || (g.length === 1 && l.id[0] === g)).flatMap(l => l.syms)))],12).map(c => item(c));
+  const n = lv.syms;
+  if (r === 0) return n.flatMap(c => [c,c]).map(c => item(c));
+  const old = Object.values(LV).filter(l => l !== lv && done(l.id) && l.back === !!lv.back).flatMap(l => l.syms).filter(c => !n.includes(c));
+  return mix([...n,...n,...pick([...new Set(old)],r === 1 ? 2 : 3)]).map(c => item(c));
+}
+
+function start(lv, r = 0) {
+  G = {lv,r,ph:'intro',items:[],i:0,sg:0,hint:false,combo:0,best:0,tot:0,ok:0,log:[],err:null,at:performance.now()};
+  view = 'play'; enter(); $('#home').hidden = true; $('#play').hidden = false; document.activeElement?.blur?.(); scrollTo(0,0);
+  $('#segs').innerHTML = MNAME.map((n,i) => `<div><span>${lv.ex ? `第 ${i+1} 段` : n}</span><i><b></b></i></div>`).join('');
+  note(); G.items = build(lv,r); fit(); drawSteps(); intro();
+}
+const uses = a => { const n = a.filter(c => CH[c][0].shift).length; return a.some(c => CH[c].length > 1) ? '這關用框起來的鍵，一個字分兩步按。' : `這關用框起來的鍵。按住 ${!n ? '⌥' : n === a.length ? '⌥⇧' : '⌥ 或 ⌥⇧'} 先看一眼。`; };
+function intro() {
+  const lv = G.lv, fresh = lv.syms.map(c => `<li><b>${esc(c)}</b><small>${rich(info(c)[0])}</small><span class="ks">${chips(c,'再')}</span></li>`).join('');
+  panel(`<h2>${rich(lv.no ? lv.no+'　'+lv.t : lv.t)}</h2>${lv.syms.length ? `<ul class="chips">${fresh}</ul>` : ''}<p>${keyed(lv.tip)}</p>
+    <div class="acts"><button class="big" data-do="go">開始 <small>空白鍵</small></button></div>`);
+  coach(lv.id === 'a1' ? '先試試看：按住 ⌥（Option，在 ⌘ 旁邊）不放，鍵盤會露出底下那一層。' : lv.syms.length ? uses(lv.syms) : lv.ex ? '一共三段，一開始都沒有箭頭。' : '一共三段：先跟著箭頭，再慢半拍，最後自己來。');
+  paint();
+}
+function run() { relatch(); G.ph = 'run'; panel(''); G.i = 0; G.sg = 0; G.combo = 0; focusItem(); }
+function focusItem() {                                                          // 換到下一個字：重設計時與提示
+  clearTimeout(timer); clearTimeout(waitT); G.hint = false; G.t0 = performance.now(); solo = 0;
+  if (!cur()) return;
+  if (mode() === 'show') G.hint = true; else arm();
+  paint();
+}
+function arm() {                                                                // 想太久就叫箭頭出來。切去別的視窗時停，回來重新算
+  clearTimeout(timer); const m = mode(), it = cur(); if (!it?.sp || G.hint) return;
+  timer = setTimeout(() => { if (G?.ph === 'run' && cur() === it) { if (m === 'none') rescue(); else { G.hint = true; paint(); } } }, m === 'late' ? LATE : RESCUE);
+}
+function rescue() {                                                             // 卡住了：叫箭頭出來，這個字等一下再考一次
+  const it = cur(); if (!it || G.hint || !it.sp) return;
+  if (!it.help) { it.help = true; if (!it.miss) sym(it.ch).e++; again(it); }
+  G.hint = true; G.missed = false; coachBad(false); paint();
+}
+function again(it) {
+  if (mode() === 'show' || G.lv.p?.[G.r] || it.extra || G.items.filter(x => x.extra).length >= 4 || G.items.some(x => x.extra && x.ch === it.ch)) return;
+  G.items.splice(Math.min(G.items.length, G.i+4), 0, {...item(it.ch), extra:true}); drawSteps();
+}
+
+function strike(code, alt, shift, ev) {
+  if (!KEY[code]) return;
+  const it = cur(), w = it.st[G.sg];
+  solo = 0; used = true; clearTimeout(waitT); G.err = null; relatch(1);
+  if (noteKind === 'lost' || noteKind === 'cmd') note();
+  if (ev?.altKey) checkLayout(ev,code,ev.shiftKey);
+  if (code === w.code && !!alt === !!w.alt && !!shift === !!w.shift) return hit(it);
+  G.tot++; it.miss++; G.combo = 0;
+  coach(why(w,code,alt,shift,it), true); G.err = [code,w.code]; G.bad = code; G.missed = true;
+  if (it.sp) { const v = sym(it.ch); if (it.miss === 1 && !it.help) v.e++; }
+  if (mode() !== 'none' || it.miss > 1) { if (mode() === 'none' && !it.help) { it.help = true; } G.hint = true; }
+  if (it.sp) again(it);
+  beep(150,0,.16,.14,'square'); kick('#hy','no'); kick('.step.now','shake');
+  clearTimeout(errT); errT = setTimeout(() => { if (G) { G.err = G.bad = null; paint(); } }, 2600);
+  paint(true);
+}
+const sym = c => S.sym[c] ||= {n:0,e:0,ms:0};
+function hit(it, free) {
+  G.err = G.bad = null; G.missed = false; coachBad(false);
+  if (!free && G.sg < it.st.length-1) { G.sg++; beep(392,0,.07,.07); return paint(); }
+  const ms = Math.min(performance.now()-G.t0, 15000), clean = !it.miss && !it.help && !free;
+  if (!free) { G.tot++; G.ok++; }
+  if (clean) { G.combo++; G.best = Math.max(G.best,G.combo); } else G.combo = 0;
+  if (it.sp && !free) { const v = sym(it.ch); v.n++; v.ms = Math.round(v.ms ? v.ms*.6+ms*.4 : ms); if (clean && mode() === 'none') v.k = 1; }
+  if (G.r === 2 && it.sp && !it.extra && !free) G.log.push({ch:it.ch,ok:clean,ms});
+  it.done = clean ? 'ok' : 'ok slip';
+  beep(NOTE[Math.min(G.combo,NOTE.length)-1] || NOTE[0]);
+  G.i++; G.sg = 0; moveOn(); kick('#hy','hop');
+  if (G.combo && G.combo % 10 === 0) cry();
+  if (G.i >= G.items.length) return endRound();
+  focusItem();
+}
+function endRound() {
+  clearTimeout(timer); save();
+  if (G.r < 2) {
+    G.ph = 'gap'; G.r++; G.at = performance.now();
+    panel(`<h2>第 ${G.r} 段完成</h2><p>${G.lv.ex ? '一樣沒有箭頭，繼續往上。' : G.r === 1 ? '接下來箭頭會慢 2.5 秒才出現，先自己想想看。' : '最後一段沒有箭頭，也不能偷看。真的卡住就按 return，或等 10 秒，箭頭會自己出來；看了箭頭的字不算答對。'}</p>
+      <div class="acts"><button class="big" data-do="next">繼續 <small>空白鍵</small></button></div>`);
+    coach(`${G.tot ? `準確率 ${Math.round(G.ok/G.tot*100)}%，` : ''}最長連對 ${G.best}。`); return paint();
+  }
+  finish();
+}
+function finish() {
+  G.ph = 'done'; G.at = performance.now();
+  const n = G.log.length, slip = G.log.filter(x => !x.ok), ok = n - slip.length, avg = n ? G.log.reduce((a,x) => a+x.ms,0)/n/1000 : 0;
+  const st = 1 + (n > 0 && slip.length <= 2) + (n > 0 && !slip.length && avg <= 3), old = S.lv[G.lv.id]?.st || 0;
+  if (G.lv.id !== 'weak') S.lv[G.lv.id] = {st:Math.max(st,old),avg:+Math.min(avg,S.lv[G.lv.id]?.avg || 99).toFixed(2)};
+  save(); cry();
+  const nx = G.lv.id === 'weak' ? null : SEQ[G.lv.back?1:0][G.lv.i+1], bad = [...new Set(slip.map(x => x.ch))];
+  panel(`${stars(st)}<h2>${st === 3 ? '全對，而且夠快' : st === 2 ? '過關，只差一點' : '過關，再練一次會更穩'}</h2>
+    <p>第 3 段答對 ${ok} / ${n}，平均 ${avg.toFixed(1)} 秒一個，最長連對 ${G.best}。</p>
+    ${bad.length ? `<p>剛才卡住：<span class="g">${bad.map(c => `${esc(c)}（${esc(keysOf(c))}）`).join('、')}</span></p>` : ''}
+    ${st < 3 ? '<p class="opt">三顆星的條件：第 3 段全對，而且平均 3 秒內。</p>' : ''}
+    <div class="acts">${nx ? '<button class="big" data-do="up">下一關 <small>空白鍵</small></button>' : '<button class="big" data-do="home">回首頁 <small>空白鍵</small></button>'}<button class="sub" data-do="redo">再練一次（R）</button></div>`);
+  coach(G.lv.id === 'weak' ? '這幾個練完了。' : nx ? '這一關爬完了。' : '沒有更高的地方了，你已經在頂上。');
+  [0,2,4,7].forEach((k,i) => beep(NOTE[k],i*.11,.2)); paint();
+}
+function act(d) {
+  if (d === 'go') run();
+  else if (d === 'next') { G.items = build(G.lv,G.r); G.i = 0; G.sg = 0; drawSteps(); run(); }
+  else if (d === 'up') start(SEQ[G.lv.back?1:0][G.lv.i+1]);
+  else if (d === 'redo') start(G.lv);
+  else home();
+}
+let going = false;                                                               // 在關卡裡按返回，是回首頁，不是離開網頁
+function enter() { try { if (!history.state?.play) { history.scrollRestoration = 'manual'; history.pushState({play:1},''); } } catch {} }
+function leave() { try { if (history.state?.play) { going = true; history.back(); } } catch { going = false; } }
+addEventListener('popstate', () => { if (going) { going = false; if (view === 'play') enter(); } else if (view === 'play' && !history.state?.play) home(); });
+function home() { clearTimeout(timer); clearTimeout(waitT); clearTimeout(errT); save(); G = null; view = 'home'; press.clear(); latch.alt = latch.shift = false; $('#play').hidden = true; $('#home').hidden = false; drawHome(); scrollTo(0,0); leave(); }
+
+/* 按錯時，講清楚錯在哪 */
+const made = (c,alt,shift) => { const k = KEY[c]; return alt ? (shift ? k.s : k.o) : (shift ? k.u : k.b); };
+function where(a,b) {
+  const p = KB.pos[a], q = KB.pos[b], dy = q.r-p.r, o = [], row = (RAW[q.r] || [[b]]).map(k => k[0]);
+  const gap = c => Math.abs(KB.pos[c].cx-p.cx), near = row.reduce((m,c) => gap(c) < gap(m) || (gap(c) === gap(m) && c === b) ? c : m), dx = row.indexOf(b)-row.indexOf(near);   // 先走到那一排最近的鍵，再往旁邊數
+  if (dy) o.push(`往${dy < 0 ? '上' : '下'} ${Math.abs(dy)} 排`); if (dx) o.push(`往${dx > 0 ? '右' : '左'} ${Math.abs(dx)} 格`);
+  return o.join('、');
+}
+function why(w,code,alt,shift,it) {
+  const g = KEY[w.code], m = made(code,alt,shift), wait = KEY[code].dead && alt && !shift;
+  if (code === w.code) {
+    if (w.alt && !alt) return `鍵對了，但 ⌥ 沒按住。先按住 ⌥ 不放，再按${g.say}。`;
+    if (!w.alt && alt) return G.sg > 0 ? `第二步要先放開 ⌥，再按${g.say}。` : code === 'Space' ? '空白鍵也要先放開 ⌥，不然會打出另一種看不出差別的空白。' : '這是一般字，先放開 ⌥ 再按。';
+    if (w.shift && !shift) return !w.alt ? '這個字要加 ⇧。' : wait ? `還要加 ⇧。少了 ⇧，它會停下來等你按字母，不會直接出 ${m}。` : `還要加 ⇧。少了 ⇧ 會變成 ${m}。`;
+    return w.alt ? `多按了 ⇧，所以變成 ${m}。放開 ⇧ 再按一次。` : '多按了 ⇧，放開再按一次。';
+  }
+  if (G.sg > 0 && alt && code === it.st[0].code) return '第一步已經收到了。放開 ⌥，直接按字母就好。';
+  const got = `你按到${KEY[code].say}${wait ? '，那是死鍵，要再按一個字母才會出字' : alt && m.trim() ? `，會打出 ${m}` : ''}`;
+  if (mode() === 'none' && it.miss < 2 && it.sp) return `${got}，不是這顆。再想一下，或按 return 看箭頭。`;
+  return `${got}。要按的是${g.say}，${where(code,w.code)}。`;
+}
+function how(w) {                                                               // 帶路時的一句話
+  const k = KEY[w.code], side = k.f >= 5 ? '左' : '右';
+  if (G.sg > 0) return altOn() ? `第二步：先放開 ⌥，再按${k.say}。` : `第二步：直接按${w.shift ? '住 ⇧ 加' : ''}${k.say}，記號就會加上去。`;
+  if (!w.alt) return w.shift ? `按住 ⇧ 再按${k.say}。` : `一般字，直接按${k.say}。`;
+  const h = w.shift ? `${side}手按住 ⌥ 和 ⇧` : `${side}手拇指按住 ⌥`;
+  return cur().st.length > 1 ? `第一步：${h}，按一下${k.say}，然後放開。` : `${h}，${FIN[k.f]}按${k.say}。`;
+}
+
+/* ---- 畫面更新 ---- */
+function coach(s,bad) { $('#coach').innerHTML = `<span>${rich(s)}</span>`; coachBad(!!bad); }
+function coachBad(b) { $('#coach').classList.toggle('bad',b); }
+function panel(h) { $('#panel').innerHTML = h ? `<div>${h}</div>` : ''; $('#panel').hidden = !h; $('#ask').hidden = !!h; }
+function kick(q,c) { const e = $(q); if (!e) return; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c),320); }
+function cry() { const h = $('#hy'); if (h.classList.contains('sing')) return; h.classList.add('sing'); h.insertAdjacentHTML('beforeend','<span id="cry">Awawa！</span>'); setTimeout(() => { h.classList.remove('sing'); $('#cry')?.remove(); },1300); }
+function drawSteps() {
+  let h = ''; const n = G.items.length;
+  for (let j = -12; j < n+22; j++) { const it = G.items[j], c = it ? (it.ch === ' ' ? '␣' : it.ch) : ''; h += `<div class="step ${it?.done || ''}" data-j="${j}" style="--j:${j}">${c ? `<b>${esc(c)}</b>` : j === n ? FLAG : ''}</div>`; }
+  $('#steps').innerHTML = h; moveOn();
+}
+function moveOn() {
+  $('#world').style.setProperty('--p',G.i);
+  for (const e of $('#steps').children) { const j = +e.dataset.j, it = G.items[j]; e.className = 'step ' + (it?.done || '') + (j === G.i && it ? ' now' : '') + (j && it && it.seg !== G.items[j-1]?.seg ? ' seg' : ''); }
+}
+function fit() {
+  const r = $('#scene').getBoundingClientRect(), w = $('#world').style; if (!r.height) return;
+  const cy = Math.max(62,Math.min(118,r.height*.27)), hw = Math.max(50,Math.min(92,r.height*.2));
+  w.setProperty('--cy',cy+'px'); w.setProperty('--cx',Math.round(Math.max(r.width*.36,130))+'px'); w.setProperty('--hw',hw+'px');
+  w.setProperty('--dy',Math.max(4,Math.min(17,(r.height-cy-150)/9))+'px');
+}
+function paint(keep) {
+  if (!G) return;
+  const on = G.ph === 'run', it = on ? cur() : null, w = it?.st[G.sg], alt = altOn(), sh = shiftOn();
+  const o = {down:new Set([...down,...(latch.alt?[latch.alt]:[]),...(latch.shift?[latch.shift]:[])]),err:G.err && G.err[0] !== G.err[1] && (G.hint || mode() !== 'none') ? G.err : null,bad:G.bad ? [G.bad] : []};
+  if (!on) {
+    o.layer = alt ? (sh ? 2 : 1) : 0;
+    if (G.ph === 'intro') o.fresh = new Set(G.lv.syms.flatMap(c => CH[c].map(s => s.code)));
+  } else if (w) {
+    const k = KEY[w.code], L = k.f >= 5, a = held.has('AltRight') && !held.has('AltLeft') ? 'AltRight' : held.has('AltLeft') ? 'AltLeft' : latch.alt ? latch.alt : L ? 'AltLeft' : 'AltRight';
+    const s = held.has('ShiftRight') && !held.has('ShiftLeft') ? 'ShiftRight' : held.has('ShiftLeft') ? 'ShiftLeft' : latch.shift ? latch.shift : L ? 'ShiftLeft' : 'ShiftRight';
+    if (G.hint) {
+      o.layer = alt && w.alt ? (sh ? 2 : 1) : 0;
+      o.tap = w.code; o.hold = [...(w.alt?[a]:[]),...(w.shift?[s]:[])];
+      if (it.sp) {
+        const ready = !!w.alt === alt && !!w.shift === sh;
+        o.signs = [];
+        if (w.alt) o.signs.push([a,alt?'按著':'先按住','hold',!alt]); else if (alt) o.signs.push([a,'先放開','bad',true]);
+        if (w.shift) o.signs.push([s,sh?'按著':'先按住','hold',!sh]); else if (sh) o.signs.push([s,'放開','bad',true]);
+        if (!o.err) o.signs.push([w.code,(w.alt || G.sg ? '再按' : '按')+(k.tag === k.cap ? ' ' : '')+k.tag,'tap',ready]);
+        if (w.alt && !o.err) o.curve = [a,w.code];
+        o.fh = [...(w.alt?[a === 'AltLeft'?4:5]:[]),...(w.shift?[s === 'ShiftLeft'?0:9]:[])]; o.ft = k.f;
+        if (w.alt && !o.layer) o.corner = {[w.code]:w.shift ? k.s : k.o};
+      } else o.ft = k.f;
+    }
+    if (!keep && !G.missed) coach(G.hint ? how(w) : G.sg > 0 ? '第一步對了，它在等你。放開 ⌥，再按字母。' : it.sp ? (mode() === 'none' ? `${info(it.ch)[0]}，在哪顆鍵？卡住按 return。` : `${info(it.ch)[0]}，先自己想想看。`) : '一般字，直接打。');
+    ask(it,w);
+  }
+  KB.paint(o);
+  $('#lvn').innerHTML = rich(G.lv.no ? `${G.lv.no}　${G.lv.t}` : G.lv.t);
+  [...$('#segs').children].forEach((e,i) => { e.className = i === G.r ? 'at' : ''; e.querySelector('b').style.width = (i < G.r || G.ph === 'done' ? 100 : i > G.r || G.ph !== 'run' ? 0 : G.i/G.items.length*100)+'%'; });
+  $('#acc').textContent = G.tot ? `準確率 ${Math.round(G.ok/G.tot*100)}%` : ''; $('#combo').textContent = G.combo > 1 ? `連對 ${G.combo}` : '';
+}
+function ask(it,w) {
+  const [n,tip] = info(it.ch), line = G.lv.p?.[G.r];
+  let mid;
+  if (line) { let a = 0; for (let s = 0; s < it.seg; s++) a += [...line[s]].length; mid = `<p class="line">${[...line[it.seg]].map((c,i) => { const j = G.i-a; return i < j ? `<i>${esc(c)}</i>` : i === j ? `<u>${c === ' ' ? '␣' : esc(c)}</u>` : esc(c); }).join('')}</p>`; } else mid = `<h2>${rich(n)}</h2>`;
+  const ks = it.sp && G.hint ? `<p class="ks">${chips(it.ch,'放開，再按')}</p>` : '';
+  $('#ask').innerHTML = `<b>${it.ch === ' ' ? '␣' : esc(it.ch)}</b><div>${mid}${line && it.sp ? `<p class="tp"><strong>${rich(n)}</strong></p>` : ''}${ks}${!line && G.hint && tip ? `<p class="tp">${keyed(tip)}</p>` : ''}</div>`;
+}
+
+/* ---- 狀況提醒：輸入法不對、Caps Lock、按成 ⌘、組合被擴充功能拿走 ---- */
+let noteKind = '', told = false;
+function note(kind = '', html = '') { noteKind = kind; const n = $('#note'); n.hidden = !kind; n.innerHTML = html; if (G) requestAnimationFrame(fit); }
+function checkLayout(e,code,shift) {
+  const k = KEY[code], want = shift ? k.s : k.o, got = e.key;
+  if (!APPLE) { if (got !== want && !told) { told = true; note('win',`<p>你用的不是 Mac，這個組合在這台電腦打不出 <span class="g">${esc(want)}</span>。遊戲裡照算，想真的打出來要用 Mac。</p>`); } return; }
+  if (e.getModifierState?.('CapsLock')) return note('caps','<p>Caps Lock 亮著。這時 ⌥ 加字母會變成別的符號，先把它關掉。</p>');
+  if (got === want || got === 'Dead' && k.dead && !shift || got === 'Unidentified') { if (noteKind === 'ime' || noteKind === 'caps') note(); return; }
+  note('ime',`<p>現在的輸入法按 <span class="g">⌥${shift?'⇧':''}${esc(k.cap)}</span> ${got === 'Dead' ? '打不出' : `打出的是「${esc(got === 'Process' ? '注音' : got)}」，不是`} <span class="g">${esc(want)}</span>。按「中/英」鍵或地球鍵切到 ABC。遊戲裡照算，但換到別的 App 會打不出來。</p>`);
+}
+function lost(sure) {
+  const w = view === 'play' && G?.ph === 'run' && cur()?.st[G.sg]; if (!APPLE || !w?.alt || !(sure || G.hint)) return;    // 還在自己想的時候，不要用提醒洩漏答案
+  const c = rich(`⌥${w.shift?'⇧':''} 加${KEY[w.code].say}`);
+  note('lost',`<p>還在找鍵的話不用理這行，<span class="g">⌥</span> 一直按著就好。如果已經按了 ${c}，遊戲卻沒反應，${CRM ? '可能是擴充功能先用掉了這個組合：到 chrome://extensions/shortcuts 把那一格清掉，或改用 Safari 開這一頁。' : '再按一次看看。'}</p><button data-do="skip">這顆先算過</button>`);
+}
+
+/* ================= 7. 按鍵事件：看實體鍵位（code），不看打出的字，所以注音輸入法也能判斷 ================= */
+const MODK = {AltLeft:1,AltRight:1,ShiftLeft:1,ShiftRight:1};
+function sync(e) {
+  mods.alt = e.altKey; mods.shift = e.shiftKey;
+  if (!e.altKey) { held.delete('AltLeft'); held.delete('AltRight'); down.delete('AltLeft'); down.delete('AltRight'); }
+  if (!e.shiftKey) { held.delete('ShiftLeft'); held.delete('ShiftRight'); down.delete('ShiftLeft'); down.delete('ShiftRight'); }
+}
+addEventListener('keydown', e => {
+  if (e.metaKey && APPLE && view === 'play' && G?.ph === 'run' && !e.repeat) { const w = cur()?.st[G.sg]; if (w?.alt && w.code === e.code) note('cmd','<p>你按到 <span class="g">⌘</span> 了，<span class="g">⌥</span> 在它隔壁。接 Windows 鍵盤的話，<span class="g">⌥</span> 就是 Alt，緊貼空白鍵那顆。</p>'); }
+  if (e.metaKey || e.ctrlKey || e.target.closest?.('input[type=search]')) return;
+  const c = e.altKey && e.key === 'Dead' && /^Intl/.test(e.code) ? 'Backquote' : e.code.replace(/^Numpad(?=\d$)/,e.altKey ? '$&' : 'Digit').replace('NumpadEnter','Enter'), act1 = e.target.closest?.('button,a,input'), again2 = held.has(c);
+  sync(e);
+  if (MODK[c]) {
+    held.add(c); down.add(c);
+    if (/^Alt/.test(c)) {
+      e.preventDefault(); if (!again2) used = false;
+      if (again2 && !e.repeat) lost(true);                                           // 上次放開 ⌥ 的通知沒收到，代表那次的組合被擴充功能攔走
+      clearTimeout(waitT); if (view === 'play' && G?.ph === 'run') waitT = setTimeout(() => { if (mods.alt && document.hasFocus()) lost(); }, 15000);
+    }
+    return refresh();
+  }
+  if (view === 'home') {
+    if (c === 'Enter' && !act1) { e.preventDefault(); return $('#go').click(); }
+    if (KEY[c] && c !== 'Space' && refSeen) { e.preventDefault(); down.clear(); down.add(c); held.forEach(m => down.add(m)); R.key = c; refresh(); }
+    return;
+  }
+  if (c === 'Escape') { e.preventDefault(); return home(); }
+  if (act1 && G.ph === 'run' && c === 'Space' && cur()?.ch === ' ') act1.blur(); else if (act1 && (c === 'Space' || c === 'Enter')) return;                           // 用 Tab 選到按鈕時，讓它自己作用
+  if (c === 'Tab') return;
+  if (KEY[c] || c === 'Enter' || c === 'Backspace') e.preventDefault();
+  if (e.repeat) return;
+  if (G.ph !== 'run') {
+    if (performance.now()-G.at < 450) return;
+    if (c === 'Space' || c === 'Enter') $('#panel .big')?.click(); else if (c === 'KeyR' && G.ph === 'done' && !e.altKey) act('redo');
+    return;
+  }
+  if (G.i === 0 && !cur().miss && (c === 'Space' || c === 'Enter') && performance.now()-G.t0 < 400) return;   // 按「開始」時多按的那一下
+  if (c === 'Enter') return rescue();
+  if (!KEY[c]) return;
+  down.clear(); held.forEach(m => down.add(m)); down.add(c);
+  strike(c,altOn(),shiftOn(),e);
+}, true);
+addEventListener('keyup', e => {
+  const c = e.code;
+  if (/^Alt/.test(c) && held.has(c)) { clearTimeout(waitT); if (view === 'play' && G?.ph === 'run' && !used && cur()?.st[G.sg]?.alt && ++solo > 2) lost(); }
+  held.delete(c); down.delete(c); sync(e);
+  if (/^Meta/.test(c)) { down.clear(); held.clear(); }
+  refresh();
+}, true);
+addEventListener('blur', () => { clearTimeout(timer); press.clear(); latch.alt = latch.shift = false; held.clear(); down.clear(); mods.alt = mods.shift = false; clearTimeout(waitT); if (view === 'play') $('#focus').hidden = false; refresh(); });
+addEventListener('focus', () => { $('#focus').hidden = true; if (G?.ph === 'run') { G.t0 = performance.now(); arm(); } });
+$('#focus').addEventListener('click', e => { window.focus(); e.currentTarget.hidden = true; e.currentTarget.blur(); });
+function refresh() { if (view === 'play') paint(G.missed); else drawRef(); }
+const press = new Map();                                                        // 正壓在螢幕 ⌥、⇧ 上的手指。點一下＝鎖到下一顆鍵；壓著不放＝一直算按住
+function relatch(hit) { latch.alt = latch.shift = false; for (const q of press.values()) { latch[q.m] = q.c; if (hit) q.off = 1; } }
+for (const t of ['pointerup','pointercancel']) addEventListener(t, e => { const q = press.get(e.pointerId); press.delete(e.pointerId); if (q?.off) { latch[q.m] = false; if (G) paint(G.missed); } });
+function tapKey(c,e) {                                                          // 用滑鼠或手指點螢幕鍵盤也能玩
+  const m = /^Alt/.test(c) ? 'alt' : /^Shift/.test(c) ? 'shift' : '';
+  if (m) { press.set(e.pointerId,{m,c,off:latch[m]}); latch[m] = c; }
+  else if (c === 'Enter' && G.ph === 'run') return rescue();
+  else if (G.ph === 'run') { G.at = 0; return strike(c,altOn(),shiftOn()); }
+  else if (c === 'Space' || c === 'Enter') return $('#panel .big')?.click();
+  paint(G.missed);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  if (b.dataset.do === 'skip') { note(); const it = cur(); if (it) hit(it,true); } else act(b.dataset.do);
+  document.activeElement?.blur?.();
+});
+$('#quit').addEventListener('click', home);
+$('#snd').addEventListener('click', e => { S.snd = !S.snd; save(); drawSnd(); beep(NOTE[2]); e.currentTarget.blur(); });
+const drawSnd = () => { $('#snd').textContent = '音效：' + (S.snd ? '開' : '關'); $('#snd').setAttribute('aria-pressed',S.snd); };
+addEventListener('resize', () => { if (G) fit(); });
+
+/* ================= 8. 首頁 ================= */
+function toast(s) { const t = $('#toast'); t.textContent = s; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true,2200); }
+function drawHome() {
+  const nx = nextLv(), rows = (m,wd) => m.map((t,ti) => `<div class="tier${t.lv.slice(0,2).includes(nx) ? ' hl' : ''}" style="--wd:${wd[ti]}%">${ROCK}${t.n ? `<h3>${rich(t.n)}</h3>` : ''}<div class="lvs" style="--n:${t.lv.length}">${t.lv.map(l => {
+    const st = S.lv[l.id]?.st || 0, op = isOpen(l), now = l === nx;
+    return `<button class="bd ${now && op ? 'now' : op ? '' : 'lock'}" data-lv="${l.id}" aria-label="${esc(l.no+'，'+l.t+(op ? '' : '，還沒開放'))}">${now && op ? HX : ''}<b>${esc(l.show || l.syms.slice(0,3).join(' '))}</b><span>${rich(l.t)}</span>${stars(st)}</button>`; }).join('')}</div>${ti === m.length-1 ? FLAG : ''}</div>`).join('');
+  $('#mt').innerHTML = rows(MAIN,[100,93,85,78,29]); $('#mt2').innerHTML = rows(BACK,[100,84,34]);
+  const got = Object.values(S.lv).reduce((a,x) => a+(x.st||0),0), all = Object.keys(LV).length*3, lr = learned().filter(c => Object.values(LV).some(l => l.syms.includes(c))).length;
+  $('#go').textContent = !got ? '從第 1 關開始' : nx ? `繼續：${nx.no}` : '再爬一次山頂';
+  $('#stat').textContent = got ? `${got} / ${all} 顆星，不看箭頭能打出 ${lr} / ${TOTAL} 個。` : `一關大約 2 分鐘${TOUCH ? '。' : `，按 ${APPLE ? 'return' : 'Enter'} 也可以開始。`}`;
+  const wk = weak();
+  $('#weakp').textContent = wk.length ? '依照按錯的次數和想的時間排出來的。練熟了就會從這裡消失。' : got ? '目前沒有特別卡的。按錯、叫過箭頭，或想超過 4 秒的符號會列在這裡。' : '還沒有紀錄。打過幾關之後，這裡會列出你最常按錯、或想最久的符號。';
+  $('#weakl').innerHTML = wk.map(c => `<li><b>${esc(c)}</b><span><strong>${rich(info(c)[0])}</strong><br><span class="g">${esc(keysOf(c))}</span></span></li>`).join('');
+  $('#weakgo').hidden = !wk.length; $('#all').checked = S.all; drawRef();
+}
+const goNext = () => start(nextLv() || LV.e1);
+$('#go').addEventListener('click', goNext);
+$('#home').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; const l = LV[b.dataset.lv]; isOpen(l) ? start(l) : toast(l.back && l.i === 0 ? '後山要先爬完第二層才開放。' : '先過前一關。想直接跳，到最下面勾「全部關卡直接解鎖」。'); });
+$('#weakgo').addEventListener('click', () => {
+  const w = weak(), one = w.length === 1, home = one && Object.values(LV).find(l => l.syms.includes(w[0]));   // 只有一個時，從同一關找兩個陪練，才不會一直按同一顆
+  start({id:'weak',t:'弱點重練',syms:home ? [...w,...home.syms.filter(c => c !== w[0]).slice(0,2)] : w,tip:one ? '主要練第一個，另外兩個是陪練。' : '只練你最常卡住的這幾個。',back:false,i:-1}); });
+$('#all').addEventListener('change', e => { S.all = e.target.checked; save(); drawHome(); });
+$('#wipe').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.sure) { if (performance.now()-b.dataset.sure < 800) return; S = {lv:{},sym:{},snd:S.snd,all:false}; save(); delete b.dataset.sure; b.textContent = '清除我的紀錄'; drawHome(); toast('紀錄清掉了。'); } else { b.dataset.sure = performance.now(); b.textContent = '再按一次就清除'; setTimeout(() => { delete b.dataset.sure; b.textContent = '清除我的紀錄'; },4000); } });
+
+/* ---- 對照表 ---- */
+const R = {layer:1,key:'KeyP'}; let refSeen = false;
+new IntersectionObserver(a => { refSeen = a[0].isIntersecting; }, {threshold:.4}).observe($('#kb2'));
+function refTap(c) { if (/^Alt/.test(c)) R.layer = R.layer === 1 ? 0 : 1; else if (/^Shift/.test(c)) R.layer = R.layer === 2 ? 1 : 2; else if (KEY[c] && c !== 'Space') R.key = c; drawRef(); }
+function drawRef() {
+  if (view !== 'home') return;
+  const lay = mods.alt ? (mods.shift ? 2 : 1) : R.layer, k = KEY[R.key];
+  KB2.paint({layer:lay,down,tap:R.key,hold:lay ? (lay === 2 ? ['AltLeft','ShiftLeft'] : ['AltLeft']) : [],ft:k.f});
+  [0,1,2].forEach(i => $('#l'+i).setAttribute('aria-pressed',i === lay));
+  const row = (h,c,s,t) => `<div><b>${esc(c)}</b><p><strong class="g">${h}</strong>${rich(s)}${t ? '<br>'+keyed(t) : ''}</p></div>`;
+  $('#info').innerHTML = row(esc(k.cap),k.b,'直接按') + row('⇧'+esc(k.cap),k.u,'加 ⇧') + row('⌥'+esc(k.cap),k.o,k.dead ? DEAD[k.o][3]+'，死鍵' : info(k.o)[0],k.dead ? '先放開，再按字母' : info(k.o)[1]) + row('⌥⇧'+esc(k.cap),k.s,...info(k.s));
+}
+[0,1,2].forEach(i => $('#l'+i).addEventListener('click', e => { R.layer = i; drawRef(); e.currentTarget.blur(); }));
+{
+  const cell = (c,n) => `<td><div class="cell"><button class="cp" data-cp="${esc(c)}" aria-label="複製 ${esc(n)}">${esc(c)}</button><span>${esc(n)}</span></div></td>`;
+  const tb = (cap,ks) => `<table><caption>${cap}</caption><thead><tr><th>按鍵</th><th><span class="g">⌥</span></th><th><span class="g">⌥⇧</span></th></tr></thead><tbody>${ks.map(k => { const a = k.dead ? DEAD[k.o][3]+'（死鍵）' : info(k.o)[0], b = info(k.s)[0]; return `<tr data-s="${esc([k.b,k.u,k.o,k.s,a,b,k.tag,k.dead ? DEAD[k.o][1] : ''].join(' ').toLowerCase())}"><th><kbd>${esc(k.cap)}</kbd></th>${cell(k.o,a)}${cell(k.s,b)}</tr>`; }).join('')}</tbody></table>`;
+  const ks = Object.values(KEY).filter(k => k.code !== 'Space');
+  $('#tbl').innerHTML = tb('英文字母',ks.filter(k => /^Key/.test(k.code)).sort((a,b) => a.b < b.b ? -1 : 1)) + tb('數字和標點',ks.filter(k => !/^Key/.test(k.code)));
+}
+$('#q').addEventListener('input', e => { const raw = e.target.value.trim().normalize('NFC'), q = raw.replace(/[ΔΣΠμ]/g,c => '∆∑∏µ'['ΔΣΠμ'.indexOf(c)]).toLowerCase(); let n = 0; for (const r of document.querySelectorAll('#tbl tbody tr')) { const ok = !q || r.dataset.s.includes(q); r.hidden = !ok; n += ok; } $('#qn').innerHTML = q ? rich(raw.length === 1 && ACC[raw] ? `${raw} 的打法：${keysOf(raw)}` : n ? `${n} 顆鍵` : '找不到') : ''; for (const t of document.querySelectorAll('#tbl table')) t.hidden = !t.querySelector('tbody tr:not([hidden])'); });
+$('#tbl').addEventListener('click', async e => { const b = e.target.closest('[data-cp]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.cp); toast(`已複製 ${b.dataset.cp}`); } catch { toast('瀏覽器不讓網頁複製，請自己選取。'); } });
+
+/* ================= 9. 開場 ================= */
+{
+  const say = TOUCH ? '這些組合要用 Mac 的實體鍵盤練。沒有鍵盤時，點畫面上的鍵盤也能玩。' : !APPLE ? '這些組合只有 Mac 打得出來。你現在用的不是 Mac，可以點畫面上的鍵盤，或用 Alt 代替 ⌥ 練位置，也可以直接查對照表。'
+    : CRM && !/Electron|Claude/.test(UA) ? '翻譯、網頁擷取這類擴充功能常佔用 ⌥ 快速鍵，遊戲會收不到。想省事就用 Safari 開。' : '';
+  $('#warn').innerHTML = rich(say); $('#warn').hidden = !say;
+}
+drawSnd(); drawHome();
+const hot = window.claude?.hot;                                                  // 頁面更新時，留在原本那一關
+try { hot?.snapshot?.(() => G && LV[G.lv.id] ? {id:G.lv.id,r:G.ph === 'done' ? 0 : G.r} : {}); const back = d => { if (d?.id && LV[d.id] && isOpen(LV[d.id])) start(LV[d.id],d.r|0); }; hot?.ready ? hot.ready(back) : back(hot?.data); } catch {}
+window.__climb = {KEY,CH,LV,MAIN,BACK,INFO,ACC,DEAD,info,special,keysOf,start,get G(){return G},get S(){return S},KB,where,weak,TOTAL};
+document.documentElement.dataset.ready = '1';
+}
+</script>
+</body>
+</html>
