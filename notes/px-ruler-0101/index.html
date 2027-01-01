@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="網頁寫的 px，在你的螢幕上是幾公釐？拿一張悠遊卡就能核對。">
+<title>px 真實大小尺</title>
+<style>
+/* ───── 一、顏色。上面是淺色，下面是深色，電腦或手機切換深淺色時會自動換 ───── */
+:root {
+  --paper: #ffffff;  --ink: #1f1f1f;  --soft-ink: #666666;  --line: #cccccc;
+  --blue: #185fa5;   --blue-bg: #d6e7f8;  --gray-bg: #efefef;  --red: #a32d2d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1f1f1f;  --ink: #ededed;  --soft-ink: #a5a5a5;  --line: #555555;
+    --blue: #85b7eb;   --blue-bg: #0c2f52;  --gray-bg: #333333;  --red: #f09595;
+  }
+}
+
+/* ───── 二、整頁的基本樣子 ───── */
+body  { margin: 0; background: var(--paper); color: var(--ink);
+        font: 15px/1.6 -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+main  { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+h1    { font-size: 24px; margin: 0 0 8px; }
+h2    { font-size: 18px; margin: 36px 0 8px; }
+p     { margin: 0 0 8px; }
+a     { color: var(--blue); }
+kbd   { font: inherit; border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; }
+.small   { font-size: 13px; color: var(--soft-ink); }
+.notice  { font-weight: 600; }
+.notice.warning { color: var(--red); }   /* 還沒校正時是紅字；校正後只換顏色、字不變，拉滑桿時版面才不會跳 */
+.notice:empty { display: none; }
+@media (pointer: coarse) { .keys { display: none; } }   /* 手機、平板沒有鍵盤，不顯示按鍵說明 */
+
+/* ───── 三、最上面那行大字：現在 1 px 有多大 ───── */
+.now     { font-size: 28px; font-weight: 600; margin: 18px 0 0; }
+
+/* ───── 四、兩條對齊的尺：上面是網頁的 px，下面是螢幕的光點 ───── */
+.two     { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 20px; }
+.two.stack { flex-direction: column; flex-wrap: nowrap; }   /* 要校正時改成上下排，拉滑桿時版面才不會跳 */
+.strip   { display: flex; width: 168px; overflow: hidden; margin: 2px 0 8px; }
+.strip div { box-sizing: border-box; flex: none; height: 26px; line-height: 24px; font-size: 12px;
+             text-align: center; border: 1px solid var(--soft-ink); background: var(--gray-bg); }
+.strip.web div { border-color: var(--blue); background: var(--blue-bg); }
+
+/* ───── 五、校正用的滑桿 ───── */
+#校正區   { max-width: 420px; margin-bottom: 16px; }
+#滑桿     { display: block; width: 100%; height: 36px; margin: 0; accent-color: var(--blue); }
+
+/* ───── 六、卡片外框。寬高由下面的程式算，不管怎麼縮放，它在螢幕上永遠是真卡片的大小 ───── */
+.card    { box-sizing: border-box; border: 1.5px solid var(--soft-ink); padding: 0 16px;
+           display: flex; flex-direction: column; justify-content: space-evenly; overflow: hidden; }
+.outside { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin-top: 16px; }
+.outside:empty { display: none; }
+.sample  { display: flex; align-items: center; gap: 8px; }
+.sample i    { display: block; flex: none; background: var(--blue); }
+.sample span { line-height: 1; white-space: nowrap; }
+.sample em   { margin-left: auto; font-style: normal; font-size: 13px; line-height: 1; color: var(--soft-ink); white-space: nowrap; }
+
+/* ───── 七、對照表 ───── */
+table    { width: 100%; border-collapse: collapse; }
+th, td   { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th       { font-size: 13px; color: var(--soft-ink); font-weight: 600; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.group td { font-weight: 600; padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>px 真實大小尺</h1>
+  <p>網頁寫 16 px 的字，在螢幕上到底是幾公釐？這頁照你現在的螢幕和縮放換算。</p>
+
+  <p class="now" id="現在"></p>
+  <p id="補充"></p>
+  <p class="small keys">按 <kbd>⌘ ＋</kbd> 或 <kbd>⌘ －</kbd> 縮放這個視窗，數字會跟著變；按 <kbd>⌘ 0</kbd> 回到 100%。Windows 把 ⌘ 換成 Ctrl。Safari 縮放時數字可能不會跟著變，要試縮放請用 Chrome。</p>
+  <p class="notice" id="提醒"></p>
+
+  <div class="two" id="兩欄">
+    <div>
+      <div class="small">網頁的 px</div>
+      <div class="strip web" id="網頁尺"></div>
+      <div class="strip" id="光點尺"></div>
+      <div class="small">螢幕的光點</div>
+    </div>
+    <div>
+      <div id="校正區" hidden>
+        <label for="滑桿">把卡片的左上角對齊外框的左上角，再左右拉滑桿，拉到右邊和下面也切齊。<span class="keys">可以按鍵盤左右鍵微調。</span></label>
+        <input type="range" id="滑桿">
+      </div>
+      <div class="card" id="卡片"></div>
+      <p class="small" id="卡片說明" style="margin-top:8px"></p>
+    </div>
+  </div>
+  <div class="outside" id="卡片外"></div>
+
+  <h2>實例：一個 Notion 頁面用到的 px</h2>
+  <p class="small">量的是 <a href="https://dave-ros2.notion.site/">Project DAVE : ROS2 Wiki</a> 這頁，2026-12-29。字的 px 是整個字框的高度，筆畫本身會再小一點。</p>
+  <table>
+    <thead><tr><th>項目</th><th class="num">網頁寫的</th><th class="num">在這個螢幕上</th></tr></thead>
+    <tbody id="表格"></tbody>
+  </table>
+
+  <h2>怎麼算的</h2>
+  <p class="small">網頁查不到螢幕幾吋，要拿一個大小固定的東西來對。一般的悠遊卡、提款卡、信用卡都是同一個國際標準尺寸，85.6 × 53.98 mm，所以用卡片對一次，就能算出 1 px 是幾公釐。</p>
+  <p class="small">13.6 吋的 MacBook Air 在螢幕設定是 1470 × 956 時不用校正。這台先用程式問過 macOS，螢幕是 290.57 × 188.97 mm，跟 <a href="https://support.apple.com/en-us/126320">Apple 官方規格</a>（13.6 吋、2560 × 1664）一致。</p>
+</main>
+
+<script>
+/* ═════ 一、固定數字 ═════ */
+const 卡片公釐 = { 長: 85.6, 寬: 53.98, 圓角: 3.18 };   // 悠遊卡、提款卡、信用卡都是這個國際標準尺寸
+const 筆電 = { 寬公釐: 290.568, 光點: 2560, 寬px: 1470, 高px: 956 };   // 13.6 吋 MacBook Air，用程式問 macOS 量到的
+
+/* ═════ 二、那個 Notion 頁面量到的 px。想加一列，照樣子多寫一行就好 ═════ */
+const 所有px = [
+  ['字的大小'],
+  ['頁名', 32], ['標題 1（大標題）', 30], ['標題 2（中標題）', 24], ['標題 3（小標題）', 20],
+  ['內文', 16], ['目錄、頁名下面的說明', 14], ['標題裡的程式字', 20.4], ['內文裡的程式字', 13.6],
+  ['每一行佔的高度'],
+  ['標題 1', 39], ['標題 2', 31.2], ['標題 3', 26], ['內文', 24], ['目錄', 18.2],
+  ['左右距離'],
+  ['視窗左邊到字', 104], ['清單第一層的字，比內文往右', 30], ['清單第二層，再往右', 32],
+  ['目錄每一層往右', 24], ['引用黑線到字', 14], ['內容總寬（視窗寬 1470 px 時）', 1278],
+  ['線和框'],
+  ['引用黑線的粗細', 3], ['引用黑線的長度（三行字）', 72], ['警告框的線', 1], ['警告框的圓角', 10],
+];
+
+/* ═════ 三、卡片裡的真實大小樣本：名稱、px、種類 ═════ */
+const 樣本 = [
+  ['大標題', 30, '字'], ['中標題', 24, '字'], ['小標題', 20, '字'], ['內文', 16, '字'], ['目錄', 14, '字'],
+  ['清單縮一階', 32, '橫'], ['引用黑線', 3, '直'],
+];
+
+const 找 = id => document.getElementById(id);
+const 加 = (種類, 放哪裡, 文字 = '') => { const e = document.createElement(種類); e.textContent = 文字; 放哪裡.appendChild(e); return e; };
+const 公釐 = n => n >= 100 ? (n / 10).toFixed(1) + ' cm' : n.toFixed(1) + ' mm';
+
+/* ═════ 四、校正。螢幕的「點」大小固定，縮放只是改變 1 px 用幾個點畫，
+      所以記住「一個點幾公釐」，之後怎麼縮放都算得出來 ═════ */
+const 觸控 = matchMedia('(pointer: coarse)').matches;
+const 一開始的點數 = devicePixelRatio;                       // 一打開時，1 px 用幾個點畫
+const [最小, 先猜, 最大] = 觸控 ? [0.13, 0.16, 0.21] : [0.10, 0.25, 0.60];   // 1 px 大概幾公釐：手機平板、電腦
+let 校正值 = null;                                          // 一個點幾公釐。還沒拉過滑桿就是空的
+Object.assign(找('滑桿'), { min: 最小, max: 最大, step: 0.0005, value: 先猜 });
+找('滑桿').addEventListener('input', () => { 校正值 = 找('滑桿').value / 一開始的點數; 重算(); });
+
+/* ═════ 五、主程式：把所有數字重算一次 ═════ */
+function 重算() {
+  const 是筆電 = screen.width === 筆電.寬px && screen.height === 筆電.高px;
+  const 準 = 是筆電 || 校正值 !== null;
+  const 每點公釐 = 是筆電 ? 筆電.寬公釐 / (筆電.寬px * 2) : 校正值 ?? 先猜 / 一開始的點數;
+  const 一px公釐 = 每點公釐 * devicePixelRatio;
+  const 一px光點 = 是筆電 ? 筆電.光點 / (筆電.寬px * 2) * devicePixelRatio : devicePixelRatio;
+  const 等於 = 準 ? ' = ' : ' 約 ';
+
+  找('現在').textContent = '1 px' + 等於 + 一px公釐.toFixed(2) + ' mm';
+  找('補充').textContent = 是筆電
+    ? '這是 13.6 吋的 MacBook Air，有 2560 × 1664 個光點。這個視窗的縮放是 ' + Math.round(devicePixelRatio * 50) + '%，1 px 有 ' + 一px光點.toFixed(2) + ' 個光點寬，整個螢幕橫向放得下 ' + Math.round(筆電.寬px * 2 / devicePixelRatio) + ' px。'
+    : '1 px 大約是 ' + Number(一px光點.toFixed(2)) + ' 個光點寬，這個視窗現在橫向有 ' + innerWidth + '\u00a0px。';   // \u00a0 是不會斷行的空格，數字和 px 才不會被拆到兩行
+  找('提醒').textContent = 是筆電 ? '' : '網頁查不到這個螢幕幾吋。拿一張悠遊卡或提款卡，照下面的方法對一次，公釐數才會準。';
+  找('提醒').classList.toggle('warning', !準);
+  找('校正區').hidden = 是筆電;
+  找('兩欄').classList.toggle('stack', !是筆電);
+  找('卡片說明').textContent = 是筆電 ? '外框是悠遊卡的真實大小。拿一張貼上來，一樣大就代表公釐數是準的。' : '一般的悠遊卡、提款卡、信用卡都一樣大，用哪一張都可以。';
+
+  // 兩條尺：下面固定 7 個光點，上面看現在幾個 px 才跟它一樣長
+  const 每格 = 一px光點 * 24;
+  畫尺('網頁尺', Math.ceil(168 / 每格 - 0.05), 每格);
+  畫尺('光點尺', 7, 24);
+
+  // 卡片：真實公釐換回 px。視窗太窄放不下橫的，就改成直的
+  const 卡片 = 找('卡片');
+  let 寬 = 卡片公釐.長 / 一px公釐, 高 = 卡片公釐.寬 / 一px公釐;
+  if (找('兩欄').clientWidth < 寬) [寬, 高] = [高, 寬];
+  卡片.style.width = 寬 + 'px'; 卡片.style.height = 高 + 'px';
+  卡片.style.borderRadius = 卡片公釐.圓角 / 一px公釐 + 'px';
+  卡片.textContent = ''; 找('卡片外').textContent = '';
+  const 放哪裡 = 寬 >= 250 && 高 >= 205 ? 卡片 : 找('卡片外');   // 卡片裡放不下樣本時，改放到卡片下面
+  for (const [名稱, px, 種類] of 樣本) {
+    const 列 = 加('div', 放哪裡), 尺 = 加('i', 列), 字 = 加('span', 列, 名稱);
+    列.className = 'sample';
+    if (種類 === '字') { 尺.style.cssText = 'width:2px;height:' + px + 'px'; 字.style.fontSize = px + 'px'; if (px >= 20) 字.style.fontWeight = 600; }
+    if (種類 === '橫') { 尺.style.cssText = 'height:2px;width:' + px + 'px'; 字.style.fontSize = '13px'; }
+    if (種類 === '直') { 尺.style.cssText = 'height:24px;background:currentColor;width:' + px + 'px'; 字.style.fontSize = '13px'; }
+    加('em', 列, px + ' px' + 等於 + 公釐(px * 一px公釐));
+  }
+
+  // 對照表
+  const 表格 = 找('表格');
+  表格.textContent = '';
+  for (const [名稱, px] of 所有px) {
+    const 列 = 加('tr', 表格), 第一格 = 加('td', 列, 名稱);
+    if (px === undefined) { 列.className = 'group'; 第一格.colSpan = 3; continue; }
+    加('td', 列, px + ' px').className = 'num';
+    加('td', 列, (準 ? '' : '約 ') + 公釐(px * 一px公釐)).className = 'num';
+  }
+}
+function 畫尺(哪一條, 幾格, 每格寬) {
+  找(哪一條).textContent = '';
+  for (let i = 1; i <= 幾格; i++) 加('div', 找(哪一條), 每格寬 >= 16 ? i : '').style.width = 每格寬 + 'px';   // 格子太窄就不寫數字
+}
+
+/* ═════ 六、一打開先算一次；之後縮放或拉動視窗就重算 ═════ */
+addEventListener('resize', 重算);
+重算();
+</script>
+</body>
+</html>
